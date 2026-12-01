@@ -64,12 +64,15 @@
 
     // tiempos por origen
     $('tiempos-titulo').textContent = 'Tiempo de respuesta ' + principal.anio + ' (mediana en días)';
-    function filaTiempo(nombre, d, dp) {
-      var a = d.med_rad_acta || 0, b = d.med_acta_carta || 0, esc2 = 260 / 40;
-      return '<div class="tiempo"><span style="font-weight:600">' + nombre + '</span><div class="eje"><i class="a" style="width:' + Math.max(28, a * esc2) + 'px">' + a + '</i><i class="b" style="width:' + Math.max(28, b * esc2) + 'px">' + b + '</i></div><b>' + (a + b) + ' d</b>' +
-        '<div class="meta">' + (dp ? parcial.anio + ', ' + tramoParcial + ': ' + (dp.med_rad_acta || 0) + ' + ' + (dp.med_acta_carta || 0) + ' días' : '') + '</div></div>';
+    function filaTiempo(nombre, d, dp, soloCarta) {
+      var a = soloCarta ? 0 : (d.med_rad_acta || 0), b = d.med_acta_carta || 0, esc2 = 260 / 40;
+      var pa = dp ? (soloCarta ? 0 : (dp.med_rad_acta || 0)) : 0, pb = dp ? (dp.med_acta_carta || 0) : 0;
+      return '<div class="tiempo"><span style="font-weight:600">' + nombre + '</span><div class="eje">' +
+        (soloCarta ? '' : '<i class="a" style="width:' + Math.max(28, a * esc2) + 'px">' + a + '</i>') +
+        '<i class="b" style="width:' + Math.max(28, b * esc2) + 'px">' + b + '</i></div><b>' + (a + b) + ' d</b>' +
+        '<div class="meta">' + (soloCarta ? 'Sesión a carta. ' : '') + (dp ? parcial.anio + ', ' + tramoParcial + ': ' + (soloCarta ? pb : pa + ' + ' + pb) + ' días' : '') + '</div></div>';
     }
-    $('tiempos').innerHTML = filaTiempo('Industria', principal.industria_det, parcial && parcial.industria_det) + filaTiempo('Académicos', principal.academico_det, parcial && parcial.academico_det);
+    $('tiempos').innerHTML = filaTiempo('Industria', principal.industria_det, parcial && parcial.industria_det) + filaTiempo('Académicos', principal.academico_det, parcial && parcial.academico_det, true);
     $('tiempos-nota').textContent = 'Radicación a sesión: desde que el trámite llega al Comité hasta la sesión que lo decide. Sesión a carta: desde la sesión hasta la carta de respuesta. Meta institucional: ' + ind.meta_dias + ' días o menos en total.';
 
     // comparación
