@@ -70,7 +70,7 @@
         '<div class="meta">' + (dp ? parcial.anio + ', ' + tramoParcial + ': ' + (dp.med_rad_acta || 0) + ' + ' + (dp.med_acta_carta || 0) + ' días' : '') + '</div></div>';
     }
     $('tiempos').innerHTML = filaTiempo('Industria', principal.industria_det, parcial && parcial.industria_det) + filaTiempo('Académicos', principal.academico_det, parcial && parcial.academico_det);
-    $('tiempos-nota').textContent = 'Radicación a sesión: desde que el trámite llega al Comité hasta la sesión que lo decide. Sesión a carta: desde la sesión hasta la carta de respuesta. Meta institucional: ' + ind.meta_dias + ' días o menos en total. En académicos, el tramo de radicación se calcula solo con los trámites que registran fecha de recibido (' + principal.academico_det.n_rad_acta + ' en ' + principal.anio + ').';
+    $('tiempos-nota').textContent = 'Radicación a sesión: desde que el trámite llega al Comité hasta la sesión que lo decide. Sesión a carta: desde la sesión hasta la carta de respuesta. Meta institucional: ' + ind.meta_dias + ' días o menos en total.';
 
     // comparación
     function dato(v, t, d, vp) { return '<div class="dato"><b>' + v + '</b><span>' + t + '</span><small>' + d + (parcial && vp != null ? ' · ' + parcial.anio + ': ' + vp : '') + '</small></div>'; }
