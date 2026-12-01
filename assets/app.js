@@ -46,10 +46,10 @@
   menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') menu.classList.remove('abierto'); });
 
   var j = function (u) { return fetch(B + u).then(function (r) { return r.json(); }); };
-  Promise.all([j('data/sitio.json'), j('data/indicadores.json'), EN ? j('data/sitio.en.json') : Promise.resolve({ textos: {} })])
-    .then(function (d) { T = d[2].textos || {}; pintar(d[0], d[1]); });
+  Promise.all([j('data/sitio.json'), EN ? j('data/sitio.en.json') : Promise.resolve({ textos: {} })])
+    .then(function (d) { T = d[1].textos || {}; pintar(d[0]); });
 
-  function pintar(s, ind) {
+  function pintar(s) {
     var c = s.contacto;
     $('c-dir').textContent = c.direccion; $('c-tel').textContent = c.telefono;
     $('c-correo').textContent = c.correo; $('c-correo').href = 'mailto:' + c.correo;
@@ -112,56 +112,6 @@
     $('cal').innerHTML = html;
     $('avisos').innerHTML = cal.avisos.map(function (a) { return '<div><strong>' + esc(tr(a.titulo)) + '</strong><br>' + esc(tr(a.texto)) + '</div>'; }).join('');
     if (!cal.avisos.length) $('avisos').hidden = true;
-
-    // indicadores: un año a la vez, con selector
-    var serie = ind.serie, sel = serie[serie.length - 1].anio;
-    var max = Math.max.apply(null, serie.map(function (x) { return x.tramites; })) * 1.1;
-    function esParcial(x) { return x.anio === ind.anio_parcial; }
-    function tramo(x) { return MESES_C[0] + L.a + MESES_C[+x.mes_corte - 1]; }
-    function etiqueta(x) { return x.anio + (esParcial(x) ? ' (' + tramo(x) + ')' : ''); }
-    $('anio-sel').innerHTML = '<span class="nota">' + L.verAnio + '</span>' + serie.map(function (x) {
-      return '<button type="button" data-anio="' + x.anio + '">' + x.anio + (esParcial(x) ? '*' : '') + '</button>';
-    }).join('');
-    $('anio-sel').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { sel = +b.dataset.anio; pintarAnio(); } });
-    $('barras').addEventListener('click', function (e) { var b = e.target.closest('.barra'); if (b) { sel = +b.dataset.anio; pintarAnio(); } });
-    function filaTiempo(nombre, d, soloCarta) {
-      var a = soloCarta ? 0 : (d.med_rad_acta || 0), sinB = d.med_acta_carta == null, b = sinB ? 0 : d.med_acta_carta, esc2 = 260 / 40;
-      if (soloCarta && sinB) return '<div class="tiempo"><span style="font-weight:600">' + nombre + '</span><div class="eje"></div><b>–</b><div class="meta">' + L.sinCarta + '</div></div>';
-      return '<div class="tiempo"><span style="font-weight:600">' + nombre + '</span><div class="eje">' +
-        (soloCarta ? '' : '<i class="a" style="width:' + Math.max(28, a * esc2) + 'px">' + a + '</i>') +
-        (sinB ? '' : '<i class="b" style="width:' + Math.max(28, b * esc2) + 'px">' + b + '</i>') + '</div><b>' + (a + b) + ' d</b>' +
-        '<div class="meta">' + (soloCarta ? L.sesionCarta : '') + (sinB ? L.sinCarta : '') + '</div></div>';
-    }
-    function pintarAnio() {
-      var x = serie.find(function (y) { return y.anio === sel; }), prev = serie.find(function (y) { return y.anio === sel - 1; });
-      document.querySelectorAll('#anio-sel button').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.anio === sel); });
-      $('barras').innerHTML = serie.map(function (y) {
-        var h = function (n) { return Math.round(n / max * 150); }, otros = y.tramites - y.industria - y.academico;
-        return '<div class="barra' + (esParcial(y) ? ' parcial' : '') + (y.anio === sel ? ' activa' : '') + '" data-anio="' + y.anio + '" role="button" tabindex="0"><b>' + y.tramites + '</b><div class="pila">' +
-          '<i style="height:' + h(y.academico + Math.max(0, otros) / 2) + 'px;background:#A8A2CC"></i><i style="height:' + h(y.industria + Math.max(0, otros) / 2) + 'px;background:var(--azul)"></i></div><small>' + y.anio + (esParcial(y) ? '*' : '') + '</small></div>';
-      }).join('');
-      var pp = serie.filter(esParcial)[0];
-      $('barras-nota').textContent = (pp ? '* ' + pp.anio + L.parcialDe + tramo(pp) + '. ' : '') + L.barras;
-      $('tiempos-titulo').textContent = L.tiempos(etiqueta(x));
-      $('tiempos').innerHTML = filaTiempo(L.industria, x.industria_det) + filaTiempo(L.academicos, x.academico_det, true);
-      $('tiempos-nota').textContent = L.tiemposNota(ind.meta_dias);
-      function dato(v, t, d, vp) { return '<div class="dato"><b>' + v + '</b><span>' + t + '</span><small>' + d + (prev && vp != null ? ' · ' + prev.anio + ': ' + vp : '') + '</small></div>'; }
-      var I = x.industria_det, A = x.academico_det, IP = prev && prev.industria_det, AP = prev && prev.academico_det;
-      $('comparar').innerHTML =
-        '<div><h3>' + L.indT + ' · ' + etiqueta(x) + '</h3><p class="nota">' + L.indN + '</p><div class="datos">' +
-        dato(I.tramites, L.tramites, L.cartasAnio, IP && IP.tramites) +
-        dato(I.sometimientos, L.nuevos, L.iniciales, IP && IP.sometimientos) +
-        dato(I.eas_susar, L.eas, L.easD, IP && IP.eas_susar) +
-        dato(I.seguimiento, L.seg, L.segI, IP && IP.seguimiento) +
-        '</div></div>' +
-        '<div><h3>' + L.acaT + ' · ' + etiqueta(x) + '</h3><p class="nota">' + L.acaN + '</p><div class="datos">' +
-        dato(A.tramites, L.tramites, L.cartasAnio, AP && AP.tramites) +
-        dato(A.sometimientos, L.protNuevos, L.iniciales, AP && AP.sometimientos) +
-        dato(A.expedita_pct + ' %', L.expedita, L.expeditaD, AP && (AP.expedita_pct + ' %')) +
-        dato(A.seguimiento + A.eas_susar, L.seg, L.segA, AP && (AP.seguimiento + AP.eas_susar)) +
-        '</div></div>';
-    }
-    pintarAnio();
 
     // novedades
     function items(lista, conFuente) {
