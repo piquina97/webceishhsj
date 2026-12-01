@@ -13,7 +13,7 @@
     tiemposNota: function (m) { return 'Submission to meeting: from receipt by the Committee to the meeting that decides it. Meeting to letter: from the meeting to the response letter. Institutional target: ' + m + ' days or less in total.'; },
     indT: 'Industry studies', indN: 'Sponsored clinical trials, under Resolution 2378 of 2008.',
     acaT: 'Academic studies', acaN: 'Institutional and Universidad FUCS research, under Resolution 8430 of 1993.',
-    tramites: 'Submissions', cartas: 'Letters issued in ', nuevos: 'New studies', iniciales: 'Initial submissions reviewed',
+    tramites: 'Submissions', cartas: 'Letters issued in ', cartasAnio: 'Letters issued', verAnio: 'Year:', nuevos: 'New studies', iniciales: 'Initial submissions reviewed',
     eas: 'Adverse events and SUSARs', easD: 'Safety reports reviewed', seg: 'Oversight', segI: 'Amendments, deviations, reports, staff and insurance',
     protNuevos: 'New protocols', expedita: 'Expedited review', expeditaD: 'No-risk studies reviewed by a delegate', segA: 'Amendments, renewals and other items',
     locale: 'en-US'
@@ -30,7 +30,7 @@
     tiemposNota: function (m) { return 'Radicación a sesión: desde que el trámite llega al Comité hasta la sesión que lo decide. Sesión a carta: desde la sesión hasta la carta de respuesta. Meta institucional: ' + m + ' días o menos en total.'; },
     indT: 'Estudios de industria', indN: 'Ensayos clínicos patrocinados, bajo la Resolución 2378 de 2008.',
     acaT: 'Estudios académicos', acaN: 'Investigación institucional y de la Universidad FUCS, bajo la Resolución 8430 de 1993.',
-    tramites: 'Trámites', cartas: 'Cartas emitidas en ', nuevos: 'Estudios nuevos', iniciales: 'Sometimientos iniciales evaluados',
+    tramites: 'Trámites', cartas: 'Cartas emitidas en ', cartasAnio: 'Cartas emitidas', verAnio: 'Año:', nuevos: 'Estudios nuevos', iniciales: 'Sometimientos iniciales evaluados',
     eas: 'Eventos adversos y SUSAR', easD: 'Reportes de seguridad revisados', seg: 'Seguimiento', segI: 'Enmiendas, desviaciones, informes, equipo y pólizas',
     protNuevos: 'Protocolos nuevos', expedita: 'Por vía expedita', expeditaD: 'Estudios sin riesgo revisados por delegado', segA: 'Enmiendas, renovaciones y otros trámites',
     locale: 'es-CO'
@@ -113,48 +113,54 @@
     $('avisos').innerHTML = cal.avisos.map(function (a) { return '<div><strong>' + esc(tr(a.titulo)) + '</strong><br>' + esc(tr(a.texto)) + '</div>'; }).join('');
     if (!cal.avisos.length) $('avisos').hidden = true;
 
-    // indicadores
-    var principal = ind.serie.find(function (x) { return x.anio === ind.anio_principal; });
-    var parcial = ind.anio_parcial ? ind.serie.find(function (x) { return x.anio === ind.anio_parcial; }) : null;
-    var tramoParcial = parcial ? MESES_C[0] + L.a + MESES_C[+parcial.mes_corte - 1] : '';
-    var max = Math.max.apply(null, ind.serie.map(function (x) { return x.tramites; })) * 1.1;
-    $('barras').innerHTML = ind.serie.map(function (x) {
-      var esP = parcial && x.anio === parcial.anio, h = function (n) { return Math.round(n / max * 150); };
-      var otros = x.tramites - x.industria - x.academico;
-      return '<div class="barra' + (esP ? ' parcial' : '') + '"><b>' + x.tramites + '</b><div class="pila">' +
-        '<i style="height:' + h(x.academico + Math.max(0, otros) / 2) + 'px;background:#A8A2CC"></i><i style="height:' + h(x.industria + Math.max(0, otros) / 2) + 'px;background:var(--azul)"></i></div><small>' + x.anio + (esP ? '*' : '') + '</small></div>';
+    // indicadores: un año a la vez, con selector
+    var serie = ind.serie, sel = serie[serie.length - 1].anio;
+    var max = Math.max.apply(null, serie.map(function (x) { return x.tramites; })) * 1.1;
+    function esParcial(x) { return x.anio === ind.anio_parcial; }
+    function tramo(x) { return MESES_C[0] + L.a + MESES_C[+x.mes_corte - 1]; }
+    function etiqueta(x) { return x.anio + (esParcial(x) ? ' (' + tramo(x) + ')' : ''); }
+    $('anio-sel').innerHTML = '<span class="nota">' + L.verAnio + '</span>' + serie.map(function (x) {
+      return '<button type="button" data-anio="' + x.anio + '">' + x.anio + (esParcial(x) ? '*' : '') + '</button>';
     }).join('');
-    $('barras-nota').textContent = (parcial ? '* ' + parcial.anio + L.parcialDe + tramoParcial + '. ' : '') + L.barras;
-
-    // tiempos por origen
-    $('tiempos-titulo').textContent = L.tiempos(principal.anio);
-    function filaTiempo(nombre, d, dp, soloCarta) {
+    $('anio-sel').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { sel = +b.dataset.anio; pintarAnio(); } });
+    $('barras').addEventListener('click', function (e) { var b = e.target.closest('.barra'); if (b) { sel = +b.dataset.anio; pintarAnio(); } });
+    function filaTiempo(nombre, d, soloCarta) {
       var a = soloCarta ? 0 : (d.med_rad_acta || 0), b = d.med_acta_carta || 0, esc2 = 260 / 40;
-      var pa = dp ? (soloCarta ? 0 : (dp.med_rad_acta || 0)) : 0, pb = dp ? (dp.med_acta_carta || 0) : 0;
       return '<div class="tiempo"><span style="font-weight:600">' + nombre + '</span><div class="eje">' +
         (soloCarta ? '' : '<i class="a" style="width:' + Math.max(28, a * esc2) + 'px">' + a + '</i>') +
         '<i class="b" style="width:' + Math.max(28, b * esc2) + 'px">' + b + '</i></div><b>' + (a + b) + ' d</b>' +
-        '<div class="meta">' + (soloCarta ? L.sesionCarta : '') + (dp ? parcial.anio + ', ' + tramoParcial + ': ' + (soloCarta ? pb : pa + ' + ' + pb) + L.dias : '') + '</div></div>';
+        '<div class="meta">' + (soloCarta ? L.sesionCarta : '') + '</div></div>';
     }
-    $('tiempos').innerHTML = filaTiempo(L.industria, principal.industria_det, parcial && parcial.industria_det) + filaTiempo(L.academicos, principal.academico_det, parcial && parcial.academico_det, true);
-    $('tiempos-nota').textContent = L.tiemposNota(ind.meta_dias);
-
-    // comparación
-    function dato(v, t, d, vp) { return '<div class="dato"><b>' + v + '</b><span>' + t + '</span><small>' + d + (parcial && vp != null ? ' · ' + parcial.anio + ': ' + vp : '') + '</small></div>'; }
-    var I = principal.industria_det, A = principal.academico_det, IP = parcial && parcial.industria_det, AP = parcial && parcial.academico_det;
-    $('comparar').innerHTML =
-      '<div><h3>' + L.indT + '</h3><p class="nota">' + L.indN + '</p><div class="datos">' +
-      dato(I.tramites, L.tramites, L.cartas + principal.anio, IP && IP.tramites) +
-      dato(I.sometimientos, L.nuevos, L.iniciales, IP && IP.sometimientos) +
-      dato(I.eas_susar, L.eas, L.easD, IP && IP.eas_susar) +
-      dato(I.seguimiento, L.seg, L.segI, IP && IP.seguimiento) +
-      '</div></div>' +
-      '<div><h3>' + L.acaT + '</h3><p class="nota">' + L.acaN + '</p><div class="datos">' +
-      dato(A.tramites, L.tramites, L.cartas + principal.anio, AP && AP.tramites) +
-      dato(A.sometimientos, L.protNuevos, L.iniciales, AP && AP.sometimientos) +
-      dato(A.expedita_pct + ' %', L.expedita, L.expeditaD, AP && (AP.expedita_pct + ' %')) +
-      dato(A.seguimiento + A.eas_susar, L.seg, L.segA, AP && (AP.seguimiento + AP.eas_susar)) +
-      '</div></div>';
+    function pintarAnio() {
+      var x = serie.find(function (y) { return y.anio === sel; }), prev = serie.find(function (y) { return y.anio === sel - 1; });
+      document.querySelectorAll('#anio-sel button').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.anio === sel); });
+      $('barras').innerHTML = serie.map(function (y) {
+        var h = function (n) { return Math.round(n / max * 150); }, otros = y.tramites - y.industria - y.academico;
+        return '<div class="barra' + (esParcial(y) ? ' parcial' : '') + (y.anio === sel ? ' activa' : '') + '" data-anio="' + y.anio + '" role="button" tabindex="0"><b>' + y.tramites + '</b><div class="pila">' +
+          '<i style="height:' + h(y.academico + Math.max(0, otros) / 2) + 'px;background:#A8A2CC"></i><i style="height:' + h(y.industria + Math.max(0, otros) / 2) + 'px;background:var(--azul)"></i></div><small>' + y.anio + (esParcial(y) ? '*' : '') + '</small></div>';
+      }).join('');
+      var pp = serie.filter(esParcial)[0];
+      $('barras-nota').textContent = (pp ? '* ' + pp.anio + L.parcialDe + tramo(pp) + '. ' : '') + L.barras;
+      $('tiempos-titulo').textContent = L.tiempos(etiqueta(x));
+      $('tiempos').innerHTML = filaTiempo(L.industria, x.industria_det) + filaTiempo(L.academicos, x.academico_det, true);
+      $('tiempos-nota').textContent = L.tiemposNota(ind.meta_dias);
+      function dato(v, t, d, vp) { return '<div class="dato"><b>' + v + '</b><span>' + t + '</span><small>' + d + (prev && vp != null ? ' · ' + prev.anio + ': ' + vp : '') + '</small></div>'; }
+      var I = x.industria_det, A = x.academico_det, IP = prev && prev.industria_det, AP = prev && prev.academico_det;
+      $('comparar').innerHTML =
+        '<div><h3>' + L.indT + ' · ' + etiqueta(x) + '</h3><p class="nota">' + L.indN + '</p><div class="datos">' +
+        dato(I.tramites, L.tramites, L.cartasAnio, IP && IP.tramites) +
+        dato(I.sometimientos, L.nuevos, L.iniciales, IP && IP.sometimientos) +
+        dato(I.eas_susar, L.eas, L.easD, IP && IP.eas_susar) +
+        dato(I.seguimiento, L.seg, L.segI, IP && IP.seguimiento) +
+        '</div></div>' +
+        '<div><h3>' + L.acaT + ' · ' + etiqueta(x) + '</h3><p class="nota">' + L.acaN + '</p><div class="datos">' +
+        dato(A.tramites, L.tramites, L.cartasAnio, AP && AP.tramites) +
+        dato(A.sometimientos, L.protNuevos, L.iniciales, AP && AP.sometimientos) +
+        dato(A.expedita_pct + ' %', L.expedita, L.expeditaD, AP && (AP.expedita_pct + ' %')) +
+        dato(A.seguimiento + A.eas_susar, L.seg, L.segA, AP && (AP.seguimiento + AP.eas_susar)) +
+        '</div></div>';
+    }
+    pintarAnio();
 
     // novedades
     function items(lista, conFuente) {

@@ -179,3 +179,8 @@ footer .mapa{flex-basis:100%;display:flex;flex-wrap:wrap;gap:4px 22px;border-top
 .banda .ficha{color:#fff;opacity:.8;font-size:14px;margin:0;border:0;padding:0;max-width:900px}
 .banda + .seccion{padding-top:56px}
 .banda + .documento{padding-top:40px}
+.anio-sel{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:32px}
+.anio-sel button{font:inherit;font-size:14px;font-weight:600;padding:7px 16px;border:1px solid var(--linea2);background:#fff;color:var(--azul);cursor:pointer}
+.anio-sel button[aria-pressed="true"]{background:var(--azul);border-color:var(--azul);color:#fff}
+.barra{cursor:pointer}.barra.activa small{color:var(--azul);font-weight:700}.barra:not(.activa) .pila{opacity:.45}
+.barra.activa .pila{opacity:1}
