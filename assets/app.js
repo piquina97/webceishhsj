@@ -56,19 +56,39 @@
     $('ind-nota').textContent = 'Año ' + principal.anio + ' completo. Fuente: cartas emitidas por el Comité. Corte: ' + fechaLarga(ind.corte) + '.';
     var max = Math.max.apply(null, ind.serie.map(function (x) { return x.tramites; })) * 1.1;
     $('barras').innerHTML = ind.serie.map(function (x) {
-      var esP = parcial && x.anio === parcial.anio;
-      return '<div class="barra' + (esP ? ' parcial' : '') + '"><b>' + x.tramites + '</b><i style="height:' + Math.round(x.tramites / max * 150) + 'px"></i><small>' + x.anio + (esP ? '*' : '') + '</small></div>';
+      var esP = parcial && x.anio === parcial.anio, h = function (n) { return Math.round(n / max * 150); };
+      var otros = x.tramites - x.industria - x.academico;
+      return '<div class="barra' + (esP ? ' parcial' : '') + '"><b>' + x.tramites + '</b><div class="pila">' +
+        '<i style="height:' + h(x.academico + Math.max(0, otros) / 2) + 'px;background:#A8A2CC"></i><i style="height:' + h(x.industria + Math.max(0, otros) / 2) + 'px;background:var(--azul)"></i></div><small>' + x.anio + (esP ? '*' : '') + '</small></div>';
     }).join('');
     $('barras-nota').textContent = (parcial ? '* ' + parcial.anio + ' parcial, ' + tramoParcial + '. ' : '') + 'Incluye sometimientos, enmiendas, renovaciones, eventos adversos y demás trámites con carta.';
-    function kpi(valor, titulo, desc, valorParcial) {
-      return '<div class="kpi"><div class="valor">' + valor + '</div><h3>' + titulo + '</h3><p>' + desc + '</p>' +
-        (parcial ? '<p style="color:var(--lila)">' + parcial.anio + ', ' + tramoParcial + ': <strong style="color:var(--texto)">' + valorParcial + '</strong></p>' : '') + '</div>';
+
+    // tiempos por origen
+    $('tiempos-titulo').textContent = 'Tiempo de respuesta ' + principal.anio + ' (mediana en días)';
+    function filaTiempo(nombre, d, dp) {
+      var a = d.med_rad_acta || 0, b = d.med_acta_carta || 0, esc2 = 260 / 40;
+      return '<div class="tiempo"><span style="font-weight:600">' + nombre + '</span><div class="eje"><i class="a" style="width:' + Math.max(28, a * esc2) + 'px">' + a + '</i><i class="b" style="width:' + Math.max(28, b * esc2) + 'px">' + b + '</i></div><b>' + (a + b) + ' d</b>' +
+        '<div class="meta">' + (dp ? parcial.anio + ', ' + tramoParcial + ': ' + (dp.med_rad_acta || 0) + ' + ' + (dp.med_acta_carta || 0) + ' días' : '') + '</div></div>';
     }
-    $('kpis').innerHTML =
-      kpi(principal.mediana_dias + ' días', 'Mediana de radicación a carta', 'Meta institucional: ' + ind.meta_dias + ' días o menos. Promedio ' + principal.anio + ': ' + String(principal.promedio_dias).replace('.', ',') + ' días.', parcial && parcial.mediana_dias + ' días') +
-      kpi(principal.sometimientos, 'Sometimientos iniciales evaluados', 'Estudios nuevos y alcances iniciales que recibieron concepto del Comité.', parcial && parcial.sometimientos) +
-      kpi(principal.industria_pct + ' / ' + principal.academico_pct, 'Industria / académico (%)', principal.industria + ' trámites de estudios patrocinados por la industria y ' + principal.academico + ' de estudios académicos.', parcial && (parcial.industria_pct + ' / ' + parcial.academico_pct)) +
-      kpi(principal.eas_susar, 'Eventos adversos y SUSAR revisados', 'Reportes de seguridad con revisión y concepto del Comité (CI-PC-28).', parcial && parcial.eas_susar);
+    $('tiempos').innerHTML = filaTiempo('Industria', principal.industria_det, parcial && parcial.industria_det) + filaTiempo('Académicos', principal.academico_det, parcial && parcial.academico_det);
+    $('tiempos-nota').textContent = 'Radicación a sesión: desde que el trámite llega al Comité hasta la sesión que lo decide. Sesión a carta: desde la sesión hasta la carta de respuesta. Meta institucional: ' + ind.meta_dias + ' días o menos en total. En académicos, el tramo de radicación se calcula solo con los trámites que registran fecha de recibido (' + principal.academico_det.n_rad_acta + ' en ' + principal.anio + ').';
+
+    // comparación
+    function dato(v, t, d, vp) { return '<div class="dato"><b>' + v + '</b><span>' + t + '</span><small>' + d + (parcial && vp != null ? ' · ' + parcial.anio + ': ' + vp : '') + '</small></div>'; }
+    var I = principal.industria_det, A = principal.academico_det, IP = parcial && parcial.industria_det, AP = parcial && parcial.academico_det;
+    $('comparar').innerHTML =
+      '<div><h3>Estudios de industria</h3><p class="nota">Ensayos clínicos patrocinados, bajo la Resolución 2378 de 2008.</p><div class="datos">' +
+      dato(I.tramites, 'Trámites', 'Cartas emitidas en ' + principal.anio, IP && IP.tramites) +
+      dato(I.sometimientos, 'Estudios nuevos', 'Sometimientos iniciales evaluados', IP && IP.sometimientos) +
+      dato(I.eas_susar, 'Eventos adversos y SUSAR', 'Reportes de seguridad revisados', IP && IP.eas_susar) +
+      dato(I.seguimiento, 'Seguimiento', 'Enmiendas, desviaciones, informes, equipo y pólizas', IP && IP.seguimiento) +
+      '</div></div>' +
+      '<div><h3>Estudios académicos</h3><p class="nota">Investigación institucional y de la Universidad FUCS, bajo la Resolución 8430 de 1993.</p><div class="datos">' +
+      dato(A.tramites, 'Trámites', 'Cartas emitidas en ' + principal.anio, AP && AP.tramites) +
+      dato(A.sometimientos, 'Protocolos nuevos', 'Sometimientos iniciales evaluados', AP && AP.sometimientos) +
+      dato(A.expedita_pct + ' %', 'Por vía expedita', 'Estudios sin riesgo revisados por delegado', AP && (AP.expedita_pct + ' %')) +
+      dato(A.seguimiento + A.eas_susar, 'Seguimiento', 'Enmiendas, renovaciones y otros trámites', AP && (AP.seguimiento + AP.eas_susar)) +
+      '</div></div>';
 
     // novedades
     function items(lista, conFuente) {

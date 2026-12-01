@@ -16,7 +16,33 @@
    "academico": 150,
    "industria_pct": 68,
    "academico_pct": 32,
-   "mes_corte": "12"
+   "mes_corte": "12",
+   "industria_det": {
+    "tramites": 320,
+    "sometimientos": 18,
+    "eas_susar": 94,
+    "expedita_pct": 5,
+    "seguimiento": 208,
+    "med_rad_acta": 12,
+    "n_rad_acta": 296,
+    "med_acta_carta": 5,
+    "n_acta_carta": 318,
+    "med_total": 14,
+    "n_total": 301
+   },
+   "academico_det": {
+    "tramites": 150,
+    "sometimientos": 63,
+    "eas_susar": 0,
+    "expedita_pct": 61,
+    "seguimiento": 87,
+    "med_rad_acta": 8,
+    "n_rad_acta": 51,
+    "med_acta_carta": 5,
+    "n_acta_carta": 140,
+    "med_total": 13,
+    "n_total": 52
+   }
   },
   {
    "anio": 2023,
@@ -31,7 +57,33 @@
    "academico": 183,
    "industria_pct": 67,
    "academico_pct": 33,
-   "mes_corte": "12"
+   "mes_corte": "12",
+   "industria_det": {
+    "tramites": 380,
+    "sometimientos": 21,
+    "eas_susar": 100,
+    "expedita_pct": 2,
+    "seguimiento": 259,
+    "med_rad_acta": 12,
+    "n_rad_acta": 334,
+    "med_acta_carta": 1,
+    "n_acta_carta": 378,
+    "med_total": 14,
+    "n_total": 339
+   },
+   "academico_det": {
+    "tramites": 183,
+    "sometimientos": 119,
+    "eas_susar": 0,
+    "expedita_pct": 62,
+    "seguimiento": 64,
+    "med_rad_acta": 9,
+    "n_rad_acta": 65,
+    "med_acta_carta": 1,
+    "n_acta_carta": 179,
+    "med_total": 12,
+    "n_total": 68
+   }
   },
   {
    "anio": 2024,
@@ -46,7 +98,33 @@
    "academico": 193,
    "industria_pct": 63,
    "academico_pct": 37,
-   "mes_corte": "12"
+   "mes_corte": "12",
+   "industria_det": {
+    "tramites": 327,
+    "sometimientos": 17,
+    "eas_susar": 135,
+    "expedita_pct": 1,
+    "seguimiento": 175,
+    "med_rad_acta": 9,
+    "n_rad_acta": 277,
+    "med_acta_carta": 9,
+    "n_acta_carta": 324,
+    "med_total": 20,
+    "n_total": 279
+   },
+   "academico_det": {
+    "tramites": 193,
+    "sometimientos": 131,
+    "eas_susar": 1,
+    "expedita_pct": 62,
+    "seguimiento": 61,
+    "med_rad_acta": 9,
+    "n_rad_acta": 50,
+    "med_acta_carta": 9,
+    "n_acta_carta": 179,
+    "med_total": 20,
+    "n_total": 52
+   }
   },
   {
    "anio": 2025,
@@ -61,7 +139,33 @@
    "academico": 188,
    "industria_pct": 65,
    "academico_pct": 35,
-   "mes_corte": "12"
+   "mes_corte": "12",
+   "industria_det": {
+    "tramites": 343,
+    "sometimientos": 16,
+    "eas_susar": 141,
+    "expedita_pct": 1,
+    "seguimiento": 186,
+    "med_rad_acta": 13,
+    "n_rad_acta": 329,
+    "med_acta_carta": 7,
+    "n_acta_carta": 342,
+    "med_total": 21,
+    "n_total": 330
+   },
+   "academico_det": {
+    "tramites": 188,
+    "sometimientos": 153,
+    "eas_susar": 0,
+    "expedita_pct": 65,
+    "seguimiento": 35,
+    "med_rad_acta": 9,
+    "n_rad_acta": 65,
+    "med_acta_carta": 7,
+    "n_acta_carta": 177,
+    "med_total": 18,
+    "n_total": 66
+   }
   },
   {
    "anio": 2026,
@@ -76,7 +180,33 @@
    "academico": 187,
    "industria_pct": 61,
    "academico_pct": 39,
-   "mes_corte": "11"
+   "mes_corte": "11",
+   "industria_det": {
+    "tramites": 291,
+    "sometimientos": 6,
+    "eas_susar": 159,
+    "expedita_pct": 2,
+    "seguimiento": 126,
+    "med_rad_acta": 12,
+    "n_rad_acta": 271,
+    "med_acta_carta": 8,
+    "n_acta_carta": 279,
+    "med_total": 20,
+    "n_total": 280
+   },
+   "academico_det": {
+    "tramites": 187,
+    "sometimientos": 107,
+    "eas_susar": 2,
+    "expedita_pct": 64,
+    "seguimiento": 78,
+    "med_rad_acta": 9,
+    "n_rad_acta": 75,
+    "med_acta_carta": 7,
+    "n_acta_carta": 175,
+    "med_total": 17,
+    "n_total": 78
+   }
   }
  ],
  "meta_dias": 30

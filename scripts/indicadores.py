@@ -11,6 +11,33 @@ corte = max(f['fecha_carta'] for f in filas)
 anio_corte = int(corte[:4])
 
 
+def dias(a, b):
+    return (date.fromisoformat(b) - date.fromisoformat(a)).days
+
+
+def mediana(xs):
+    return round(statistics.median(xs)) if xs else None
+
+
+def por_origen(R):
+    rad_acta = [dias(f['fecha_radicacion'], f['fecha_acta']) for f in R if f['fecha_radicacion'] and f['fecha_acta']]
+    acta_carta = [dias(f['fecha_acta'], f['fecha_carta']) for f in R if f['fecha_acta']]
+    rad_acta = [x for x in rad_acta if 0 <= x < 300]
+    acta_carta = [x for x in acta_carta if 0 <= x < 120]
+    total = [dias(f['fecha_radicacion'], f['fecha_carta']) for f in R if f['fecha_radicacion']]
+    total = [x for x in total if 0 <= x < 400]
+    return {
+        'tramites': len(R),
+        'sometimientos': sum(f['tipo'] == 'Sometimiento / alcance inicial' for f in R),
+        'eas_susar': sum(f['tipo'] == 'Evento adverso / SUSAR' for f in R),
+        'expedita_pct': round(100 * sum(f['via'] == 'Expedita' for f in R) / len(R)) if R else None,
+        'seguimiento': sum(f['tipo'] not in ('Sometimiento / alcance inicial', 'Evento adverso / SUSAR') for f in R),
+        'med_rad_acta': mediana(rad_acta), 'n_rad_acta': len(rad_acta),
+        'med_acta_carta': mediana(acta_carta), 'n_acta_carta': len(acta_carta),
+        'med_total': mediana(total), 'n_total': len(total),
+    }
+
+
 def resumen(anio):
     R = [f for f in filas if f['fecha_carta'].startswith(str(anio))]
     if not R:
@@ -38,6 +65,8 @@ def resumen(anio):
         'industria_pct': round(100 * ind / clas) if clas else None,
         'academico_pct': round(100 * aca / clas) if clas else None,
         'mes_corte': corte[5:7] if anio == anio_corte else '12',
+        'industria_det': por_origen([f for f in R if f['origen'] == 'Industria']),
+        'academico_det': por_origen([f for f in R if f['origen'] == 'Académico']),
     }
 
 

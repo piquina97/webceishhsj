@@ -127,13 +127,20 @@
    <div class="nota" id="ind-nota" style="max-width:420px"></div>
   </div>
   <div class="fila" style="gap:48px">
-   <div style="flex:1 1 320px;display:flex;flex-direction:column;gap:14px">
+   <div style="flex:1 1 340px;display:flex;flex-direction:column;gap:14px">
     <h3 style="font-size:18px">Trámites atendidos por año</h3>
+    <div class="leyenda"><span><i class="c-ind"></i>Industria</span><span><i class="c-aca"></i>Académicos</span></div>
     <div class="barras" id="barras"></div>
     <p style="font-size:12px;color:var(--lila)" id="barras-nota"></p>
    </div>
-   <div class="kpis" id="kpis"></div>
+   <div style="flex:2 1 520px;display:flex;flex-direction:column;gap:14px">
+    <h3 style="font-size:18px" id="tiempos-titulo">Tiempo de respuesta</h3>
+    <div class="leyenda"><span><i class="c-ind"></i>Radicación a sesión</span><span><i style="background:var(--oro)"></i>Sesión a carta</span></div>
+    <div id="tiempos"></div>
+    <p style="font-size:12px;color:var(--lila)" id="tiempos-nota"></p>
+   </div>
   </div>
+  <div class="fila comparar" style="margin-top:40px" id="comparar"></div>
  </div>
 </section>
 
