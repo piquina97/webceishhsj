@@ -35,3 +35,5 @@ El sitio es estático (GitHub Pages). Todo el contenido variable vive en `data/`
 - El enlace de Zoom solo se muestra si `contacto.mostrar_zoom` es `true` (lo decide el Presidente).
 - Ante duda, no publicar y anotarlo en el resumen.
 - Español, sin rayas largas (—) en los textos.
+
+**Versión de estilos.** Si se cambia `assets/styles.css` o `assets/app.js`, se sube el número `?v=` en todas las páginas (por ejemplo con la fecha y hora, AAAAMMDDHHMM) para que los navegadores no muestren la versión vieja guardada.
