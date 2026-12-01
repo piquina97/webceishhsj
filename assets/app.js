@@ -1,5 +1,5 @@
 (function () {
-  var EN = document.documentElement.lang === 'en', B = EN ? '../' : '';
+  var EN = document.documentElement.lang === 'en', B = document.documentElement.getAttribute('data-base') || '', P = document.documentElement.getAttribute('data-pbase') || '';
   var L = EN ? {
     meses: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
     mesesC: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
@@ -37,7 +37,7 @@
   };
   var MESES = L.meses, MESES_C = L.mesesC, T = {};
   function tr(x) { return (typeof x === 'string' && T[x]) || x; }
-  function $(id) { return document.getElementById(id); }
+  function $(id) { return document.getElementById(id) || document.createElement('div'); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function fechaLarga(iso) { var p = iso.split('-'); return +p[2] + ' ' + MESES_C[+p[1] - 1] + ' ' + p[0]; }
 
@@ -77,7 +77,7 @@
         '<p class="plazo"><b>' + L.plazo + '</b> ' + esc(tr(c.plazo)) + '</p>' +
         '<div class="caso-cols"><div><h4>' + L.enviar + '</h4>' + li(c.enviar) + '</div><div><h4>' + L.revisa + '</h4>' + li(c.revisa) + '</div></div>' +
         (c.resultado ? '<p class="nota">' + esc(tr(c.resultado)) + '</p>' : '') +
-        '<p class="nota">' + L.procedimiento + c.docs.map(function (k) { return '<a href="' + (nombres[k] && nombres[k].pagina ? B + nombres[k].pagina : '#documentos') + '">' + esc(k) + (nombres[k] ? ' ' + esc(tr(nombres[k].nombre)) : '') + '</a>'; }).join(' · ') + '</p>' +
+        '<p class="nota">' + L.procedimiento + c.docs.map(function (k) { return '<a href="' + (nombres[k] && nombres[k].pagina ? B + nombres[k].pagina : P + 'documentos/') + '">' + esc(k) + (nombres[k] ? ' ' + esc(tr(nombres[k].nombre)) : '') + '</a>'; }).join(' · ') + '</p>' +
         '</div></details>';
     }).join('');
     $('docs-nota').textContent = tr(s.documentos.nota);

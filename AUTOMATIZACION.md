@@ -1,5 +1,7 @@
 # Actualización semanal del sitio del CEISH HSJ-FUCS
 
+Estructura: portada corta (`index.html`) y una página por sección, cada una en su carpeta: `comite/`, `someter/`, `tramites/`, `documentos/` (lista y páginas de cada documento), `calendario/`, `tarifas/`, `gestion/`, `novedades/`, `participantes/`, `contacto/`. La versión en inglés repite las mismas carpetas bajo `en/`. Todas usan `assets/app.js` y los datos de `data/`: el contenido que cambia se edita en los JSON, no en el HTML. Un texto fijo de una página se cambia en su `index.html` y en el mismo archivo bajo `en/`. Si se cambia el menú o el pie, se cambia en todas las páginas y luego se corre `python3 scripts/marco.py`, que copia cabecera y pie de `documentos/index.html` a las páginas de documentos y regenera `sitemap.xml`. Si se agrega una página nueva, también se corre `scripts/marco.py`.
+
 El sitio es estático (GitHub Pages). Todo el contenido variable vive en `data/`:
 
 | Archivo | Qué contiene | De dónde sale |
@@ -21,7 +23,7 @@ El sitio es estático (GitHub Pages). Todo el contenido variable vive en `data/`
    - *El Comité*: procedimientos nuevos o actualizados, comunicados generales del Comité, renovaciones de certificación.
    - *Academia y eventos*: invitaciones que llegan al correo del Comité (Gmail: remitente `ceish@hospitaldesanjose.org.co` o `ceish@hospitalinfantildesanjose.org.co`, asuntos con simposio, congreso, curso, jornada, webinar, bioética) y temas académicos de ética en investigación.
 5b. **Tarifas.** Si aparece en `/CEISH-HSJ/10 CARTAS (HISTORICO COMPLETO)/CARTAS CEISH <año>/` un archivo "RUBROS FIJOS AÑO <año>" aprobado en acta, actualizar `sitio.json → tarifas` (año, acta y valores de la columna "VALOR PESOS M/C"). La publicación de tarifas la decidió el Presidente el 1 de diciembre de 2026.
-5c. **Inglés.** El sitio es bilingüe: `index.html` (español) y `en/index.html` (inglés) comparten `assets/app.js` y los datos. Todo texto nuevo o cambiado en `sitio.json` (novedades, avisos, casos, tarifas, contactos) se agrega también a `data/sitio.en.json → textos` con su traducción al inglés (clave = texto exacto en español). Si falta, la versión en inglés lo muestra en español. Los cambios de texto fijo en `index.html` se replican en `en/index.html`. Las páginas de documentos están solo en español.
+5c. **Inglés.** El sitio es bilingüe; las páginas en inglés están bajo `en/`. Todo texto nuevo o cambiado en `sitio.json` (novedades, avisos, casos, tarifas, contactos) se agrega también a `data/sitio.en.json → textos` con su traducción al inglés (clave = texto exacto en español). Si falta, la versión en inglés lo muestra en español. Los cambios de texto fijo en una página se replican en la misma página bajo `en/`. Las páginas de documentos están solo en español.
 6. **Fecha.** `sitio.json → actualizado` con la fecha de hoy.
 7. **Publicar.** `git add -A && git commit -m "Actualización semanal AAAA-MM-DD" && git push`.
 8. **Resumen.** Enviar a pablovasquezmd@gmail.com un correo corto: qué cambió, qué se dejó sin publicar y por qué, y qué falta.
