@@ -66,6 +66,9 @@
       return '<tr><td>' + esc(x.centro) + '</td><td>' + esc(x.resolucion) + '</td><td>' + fechaLarga(x.vence) + '</td></tr>';
     }).join('');
 
+    var o = s.registro_ohrp;
+    if (o) $('ohrp').innerHTML = '<tr><td>' + esc(o.iorg) + '</td><td>' + esc(o.irb) + '</td><td>' + fechaLarga(o.vence) + '</td><td><a href="' + esc(o.verificar) + '" target="_blank" rel="noopener">' + (EN ? 'Verify at OHRP' : 'Verificar en OHRP') + '</a></td></tr>';
+
     var nombres = {};
     s.documentos.lista.forEach(function (d) { nombres[d.codigo] = d; });
     $('casos').innerHTML = s.casos.map(function (c, i) {

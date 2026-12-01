@@ -554,5 +554,13 @@
    "texto": "Invitaciones, convenios, formación en ética de la investigación o inquietudes sobre la conducta de un estudio, que se tratan de forma confidencial.",
    "asunto": "Consulta institucional"
   }
- ]
+ ],
+ "registro_ohrp": {
+  "iorg": "IORG0009504",
+  "irb": "IRB00011307",
+  "nombre": "Sociedad de Cirugia de Bogota, Hospital de San Jose IRB #1",
+  "vence": "2028-12-10",
+  "renovado": "2025-12-10",
+  "verificar": "https://ohrp.cit.nih.gov/search/search.aspx"
+ }
 }
