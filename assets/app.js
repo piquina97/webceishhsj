@@ -53,7 +53,6 @@
     var principal = ind.serie.find(function (x) { return x.anio === ind.anio_principal; });
     var parcial = ind.anio_parcial ? ind.serie.find(function (x) { return x.anio === ind.anio_parcial; }) : null;
     var tramoParcial = parcial ? MESES_C[0] + ' a ' + MESES_C[+parcial.mes_corte - 1] : '';
-    $('ind-nota').textContent = 'Año ' + principal.anio + ' completo. Fuente: cartas emitidas por el Comité. Corte: ' + fechaLarga(ind.corte) + '.';
     var max = Math.max.apply(null, ind.serie.map(function (x) { return x.tramites; })) * 1.1;
     $('barras').innerHTML = ind.serie.map(function (x) {
       var esP = parcial && x.anio === parcial.anio, h = function (n) { return Math.round(n / max * 150); };
