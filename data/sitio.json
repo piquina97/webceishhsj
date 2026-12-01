@@ -182,11 +182,13 @@
    "titulo": "Someter un estudio nuevo",
    "plazo": "Se decide en la sesión siguiente a la radicación completa. Los estudios sin riesgo pueden ir por vía expedita.",
    "enviar": [
-    "Protocolo con número y fecha de versión",
-    "Consentimiento informado y, si hay menores, asentimiento",
-    "Hojas de vida del equipo investigador",
+    "Carta al Presidente del Comité que relacione los documentos entregados",
+    "Protocolo con número y fecha de versión, en idioma original y traducido al español",
+    "Consentimiento informado y, si hay menores, asentimiento, también en español",
+    "Hojas de vida del equipo con soportes",
     "En estudios con medicamentos: manual del investigador y póliza",
-    "Lista de chequeo de recepción CI-FO-27 diligenciada"
+    "Material para entregar a participantes, si lo hay",
+    "Lista de chequeo de recepción CI-FO-27 diligenciada, que incluye cómo se hará el reclutamiento y la toma del consentimiento en el centro"
    ],
    "revisa": [
     "Justificación, pregunta, objetivos e hipótesis",
