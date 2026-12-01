@@ -23,7 +23,7 @@
   <nav class="menu" id="menu" aria-label="Principal">
    <a href="#comite">El Comité</a>
    <a href="#sometimiento">Sometimiento</a>
-   <a href="#procedimientos">Procedimientos</a>
+   <a href="#procedimientos">Guía de trámites</a>
    <a href="#indicadores">Indicadores</a>
    <a href="#novedades">Novedades</a>
    <a href="#participantes">Participantes</a>
@@ -67,7 +67,7 @@
    <div style="flex:2 1 520px;display:flex;flex-direction:column;gap:18px;color:#3A4250">
     <p>El CEISH fue constituido mediante el Acta No. 2 del 29 de septiembre de 2006. Está conformado por diez miembros permanentes y sesiona de manera ordinaria con un quórum de la mitad más uno, según sus estatutos vigentes.</p>
     <p>Se adhiere a la normativa legal y ética del país, incluidas las Resoluciones 8430 de 1993 y 2378 de 2008, y se rige por los principios de la Declaración de Helsinki (Finlandia, 2024) y de la Conferencia Internacional de Armonización para las Buenas Prácticas Clínicas.</p>
-    <div style="display:flex;flex-wrap:wrap;gap:24px;font-size:14px;font-weight:600"><a href="#procedimientos">Estatutos y procedimientos</a><a href="#calendario">Calendario de sesiones</a></div>
+    <div style="display:flex;flex-wrap:wrap;gap:24px;font-size:14px;font-weight:600"><a href="#procedimientos">Qué hacer en cada caso</a><a href="#calendario">Calendario de sesiones</a></div>
    </div>
   </div>
 
@@ -95,7 +95,7 @@
    <div><span class="n">4</span><div><h3 style="font-size:18px">Cierre</h3><p class="nota">Informe final al terminar o suspender el estudio.</p></div></div>
   </div>
   <div class="fila columnas" style="margin-top:32px">
-   <div><h3>Documentos y formatos</h3><p class="nota">La lista de chequeo de recepción (CI-FO-27) y los formatos vigentes se solicitan al correo del Comité. Las fichas de evaluación se diligencian en REDCap.</p><a href="mailto:ceish@hospitaldesanjose.org.co?subject=Solicitud%20de%20formatos%20de%20sometimiento" style="font-weight:600">Solicitar formatos</a></div>
+   <div><h3>Documentos y formatos</h3><p class="nota">La lista de chequeo de recepción (CI-FO-27) acompaña todo sometimiento. Qué enviar en cada trámite y qué revisa el Comité está en la guía de trámites.</p><a href="mailto:ceish@hospitaldesanjose.org.co?subject=Solicitud%20de%20formatos%20de%20sometimiento" style="font-weight:600">Solicitar formatos</a></div>
    <div><h3>Compromisos del investigador</h3><p class="nota">La aprobación tiene vigencia de un año. Toda enmienda se somete antes de implementarse, la póliza se mantiene vigente sin vacíos y los SUSAR se reportan en los plazos establecidos.</p></div>
    <div><h3>Tarifas</h3><p class="nota">Las tarifas para estudios patrocinados se envían a solicitud del centro o del patrocinador. La renovación de estudios observacionales no tiene costo.</p></div>
   </div>
@@ -115,8 +115,11 @@
 
 <section id="procedimientos" class="seccion">
  <div class="contenedor">
-  <div class="encabezado-seccion"><div class="num">04 <span>· Sistema documental</span></div><h2>Procedimientos vigentes</h2><p class="nota" style="max-width:760px">Sistema documental controlado, con revisión máxima cada cinco años o antes si cambia la norma o el proceso.</p></div>
-  <div class="tabla"><table><thead><tr><th>Código</th><th>Documento</th><th>Versión</th><th>Año</th></tr></thead><tbody id="procedimientos-tabla"></tbody></table></div>
+  <div class="encabezado-seccion"><div class="num">04 <span>· Guía de trámites</span></div><h2>Qué hacer en cada caso</h2><p class="nota" style="max-width:760px">Qué enviar, en qué plazo y qué revisa el Comité en cada trámite. Lo que revisa corresponde a las fichas de evaluación que diligencia cada miembro.</p></div>
+  <div class="casos" id="casos"></div>
+  <h3 style="font-size:22px;margin-top:48px">Documentos del Comité</h3>
+  <p class="nota" id="docs-nota" style="max-width:760px"></p>
+  <div class="tabla"><table><thead><tr><th>Código</th><th>Documento</th><th>Versión</th><th></th></tr></thead><tbody id="documentos"></tbody></table></div>
  </div>
 </section>
 

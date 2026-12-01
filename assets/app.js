@@ -29,9 +29,29 @@
       return '<tr><td>' + esc(x.centro) + '</td><td>' + esc(x.resolucion) + '</td><td>' + fechaLarga(x.vence) + '</td></tr>';
     }).join('');
 
-    $('procedimientos-tabla').innerHTML = s.procedimientos.map(function (p) {
-      return '<tr><td style="white-space:nowrap;font-weight:500">' + esc(p.codigo) + '</td><td>' + esc(p.nombre) + '</td><td>' + esc(p.version) + '</td><td>' + esc(p.anio) + '</td></tr>';
+    var nombres = {};
+    s.documentos.lista.forEach(function (d) { nombres[d.codigo] = d; });
+    $('casos').innerHTML = s.casos.map(function (c, i) {
+      var li = function (arr) { return '<ul>' + arr.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; };
+      return '<details' + (i === 0 ? ' open' : '') + '><summary><span>' + esc(c.titulo) + '</span></summary><div class="caso">' +
+        '<p class="plazo"><b>Plazo.</b> ' + esc(c.plazo) + '</p>' +
+        '<div class="caso-cols"><div><h4>Qué enviar</h4>' + li(c.enviar) + '</div><div><h4>Qué revisa el Comité</h4>' + li(c.revisa) + '</div></div>' +
+        (c.resultado ? '<p class="nota">' + esc(c.resultado) + '</p>' : '') +
+        '<p class="nota">Procedimiento: ' + c.docs.map(function (k) { return '<a href="#documentos" data-doc="' + esc(k) + '">' + esc(k) + (nombres[k] ? ' ' + esc(nombres[k].nombre) : '') + '</a>'; }).join(' · ') + '</p>' +
+        '</div></details>';
     }).join('');
+    $('docs-nota').textContent = s.documentos.nota;
+    $('documentos').innerHTML = s.documentos.lista.map(function (d) {
+      var archivo = 'docs/' + d.codigo + (d.version ? '_v' + d.version : '') + '.pdf';
+      return '<tr><td style="white-space:nowrap;font-weight:500">' + esc(d.codigo) + '</td><td>' + esc(d.nombre) + '</td><td>' + esc([d.version, d.anio].filter(Boolean).join(' · ')) + '</td>' +
+        '<td style="white-space:nowrap" data-pdf="' + archivo + '"><a href="mailto:' + esc(s.contacto.correo) + '?subject=' + encodeURIComponent('Solicitud ' + d.codigo) + '">Solicitar</a></td></tr>';
+    }).join('');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-pdf]'), function (td) {
+      var url = td.getAttribute('data-pdf');
+      fetch(url, { method: 'HEAD' }).then(function (r) {
+        if (r.ok) td.innerHTML = '<a href="' + url + '" download>Descargar PDF</a>';
+      }).catch(function () {});
+    });
 
     // calendario
     var cal = s.calendario, hoy = new Date().toISOString().slice(0, 10), proxima = cal.sesiones.find(function (f) { return f >= hoy; });
