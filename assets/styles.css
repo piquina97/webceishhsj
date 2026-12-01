@@ -140,3 +140,24 @@ footer b.t{font-family:'Source Serif 4',Georgia,serif;font-size:18px;color:#fff}
 .ruta li{margin:6px 0}
 .contactos{display:flex;flex-wrap:wrap;gap:24px 40px}
 .contactos>div{flex:1 1 240px;border-top:2px solid var(--azul);padding-top:16px;display:flex;flex-direction:column;gap:10px}
+
+/* páginas de documentos */
+.doc-menu{display:flex!important}
+.documento{max-width:860px;padding-top:40px;padding-bottom:64px}
+.migas{font-size:13px;color:var(--gris);margin:0 0 12px}
+.documento h1{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:0 0 10px}
+.ficha{font-size:14px;color:#3A4250;border-bottom:2px solid var(--azul);padding-bottom:16px;margin:0 0 24px}
+.cuerpo{font-size:16px;line-height:1.65}
+.cuerpo h2{font-size:22px;margin:36px 0 10px;color:var(--azul)}
+.cuerpo h3{font-size:18px;margin:26px 0 8px}
+.cuerpo table{font-size:14px;margin:8px 0 16px}
+.cuerpo th,.cuerpo td{text-align:left}
+.cuerpo td p,.cuerpo th p{margin:0 0 4px}
+.cuerpo img{max-width:100%;height:auto;display:block;margin:16px auto}
+.pie-doc{border-top:1px solid var(--linea);padding-top:16px;margin-top:40px}
+.otros h2{font-size:18px;margin:32px 0 8px}
+.otros ul{columns:2 260px;padding-left:18px;font-size:14px;line-height:1.8}
+.doc header.top{position:static}
+.doc .doc-menu{flex-direction:row!important;position:static!important;width:auto!important;padding:0!important;border:0!important;box-shadow:none!important;gap:6px 16px}
+.doc #abrir-menu{display:none}
+@media (max-width:760px){.doc header.top .contenedor{flex-wrap:wrap}.doc .doc-menu{justify-content:flex-start;font-size:13px}}

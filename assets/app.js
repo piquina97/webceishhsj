@@ -37,21 +37,15 @@
         '<p class="plazo"><b>Plazo.</b> ' + esc(c.plazo) + '</p>' +
         '<div class="caso-cols"><div><h4>Qué enviar</h4>' + li(c.enviar) + '</div><div><h4>Qué revisa el Comité</h4>' + li(c.revisa) + '</div></div>' +
         (c.resultado ? '<p class="nota">' + esc(c.resultado) + '</p>' : '') +
-        '<p class="nota">Procedimiento: ' + c.docs.map(function (k) { return '<a href="#documentos" data-doc="' + esc(k) + '">' + esc(k) + (nombres[k] ? ' ' + esc(nombres[k].nombre) : '') + '</a>'; }).join(' · ') + '</p>' +
+        '<p class="nota">Procedimiento: ' + c.docs.map(function (k) { return '<a href="' + (nombres[k] && nombres[k].pagina ? nombres[k].pagina : '#documentos') + '">' + esc(k) + (nombres[k] ? ' ' + esc(nombres[k].nombre) : '') + '</a>'; }).join(' · ') + '</p>' +
         '</div></details>';
     }).join('');
     $('docs-nota').textContent = s.documentos.nota;
     $('documentos').innerHTML = s.documentos.lista.map(function (d) {
-      var archivo = 'docs/' + d.codigo + (d.version ? '_v' + d.version : '') + '.pdf';
-      return '<tr><td style="white-space:nowrap;font-weight:500">' + esc(d.codigo) + '</td><td>' + esc(d.nombre) + '</td><td>' + esc([d.version, d.anio].filter(Boolean).join(' · ')) + '</td>' +
-        '<td style="white-space:nowrap" data-pdf="' + archivo + '"><a href="mailto:' + esc(s.contacto.correo) + '?subject=' + encodeURIComponent('Solicitud ' + d.codigo) + '">Solicitar</a></td></tr>';
+      var nombre = d.pagina ? '<a href="' + d.pagina + '">' + esc(d.nombre) + '</a>' : esc(d.nombre);
+      return '<tr><td style="white-space:nowrap;font-weight:500">' + esc(d.codigo) + '</td><td>' + nombre + '</td><td>' + esc([d.version, d.anio].filter(Boolean).join(' · ')) + '</td>' +
+        '<td style="white-space:nowrap">' + (d.pagina ? '<a href="' + d.pagina + '">Leer</a>' : '<a href="mailto:' + esc(s.contacto.correo) + '?subject=' + encodeURIComponent('Solicitud ' + d.codigo) + '">Solicitar</a>') + '</td></tr>';
     }).join('');
-    Array.prototype.forEach.call(document.querySelectorAll('[data-pdf]'), function (td) {
-      var url = td.getAttribute('data-pdf');
-      fetch(url, { method: 'HEAD' }).then(function (r) {
-        if (r.ok) td.innerHTML = '<a href="' + url + '" download>Descargar PDF</a>';
-      }).catch(function () {});
-    });
 
     var t = s.tarifas, peso = function (n) { return '$ ' + n.toLocaleString('es-CO'); };
     $('tar-titulo').textContent = 'Tarifas ' + t.anio;

@@ -384,73 +384,85 @@
     "codigo": "CI-IO-06",
     "nombre": "Estatutos del Comité",
     "version": "6.2",
-    "anio": "2026"
+    "anio": "2026",
+    "pagina": "documentos/ci-io-06.html"
    },
    {
     "codigo": "CI-PC-19",
     "nombre": "Recepción de documentos y agendamiento de sesión",
     "version": "3",
-    "anio": "2026"
+    "anio": "2026",
+    "pagina": "documentos/ci-pc-19.html"
    },
    {
     "codigo": "CI-PC-21",
     "nombre": "Consentimiento informado y asentimiento",
     "version": "3",
-    "anio": "2026"
+    "anio": "2026",
+    "pagina": "documentos/ci-pc-21.html"
    },
    {
     "codigo": "CI-PC-22",
     "nombre": "Revisión del manual del investigador",
     "version": "3",
-    "anio": "2026"
+    "anio": "2026",
+    "pagina": "documentos/ci-pc-22.html"
    },
    {
     "codigo": "CI-PC-24",
     "nombre": "Verificación de hojas de vida",
     "version": "3",
-    "anio": "2026"
+    "anio": "2026",
+    "pagina": "documentos/ci-pc-24.html"
    },
    {
     "codigo": "CI-PC-25",
     "nombre": "Tipos de trámite y plazos de respuesta",
     "version": "3",
-    "anio": "2026"
+    "anio": "2026",
+    "pagina": "documentos/ci-pc-25.html"
    },
    {
     "codigo": "CI-PC-26",
     "nombre": "Seguimiento a estudios aprobados",
     "version": "2.1",
-    "anio": "2026"
+    "anio": "2026",
+    "pagina": "documentos/ci-pc-26.html"
    },
    {
     "codigo": "CI-PC-27",
     "nombre": "Sanciones y suspensiones",
     "version": "2",
-    "anio": "2026"
+    "anio": "2026",
+    "pagina": "documentos/ci-pc-27.html"
    },
    {
     "codigo": "CI-PC-28",
     "nombre": "Revisión de eventos adversos",
     "version": "3",
-    "anio": "2026"
+    "anio": "2026",
+    "pagina": "documentos/ci-pc-28.html"
    },
    {
     "codigo": "CI-IT-02",
     "nombre": "Revisión de pólizas",
     "version": "3",
-    "anio": "2026"
+    "anio": "2026",
+    "pagina": "documentos/ci-it-02.html"
    },
    {
     "codigo": "CI-OT-01",
     "nombre": "Política para investigación futura con muestras y datos",
     "version": "2",
-    "anio": "2026"
+    "anio": "2026",
+    "pagina": "documentos/ci-ot-01.html"
    },
    {
     "codigo": "CI-FO-27",
     "nombre": "Lista de chequeo de recepción (formato)",
     "version": "",
-    "anio": "2026"
+    "anio": "2026",
+    "pagina": "documentos/ci-fo-27.html"
    }
   ]
  },
