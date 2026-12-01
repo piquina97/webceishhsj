@@ -453,5 +453,94 @@
     "anio": "2026"
    }
   ]
- }
+ },
+ "tarifas": {
+  "anio": "2026",
+  "aprobacion": "Valores aprobados por el Comité en el Acta 1 del 21 de enero de 2026.",
+  "aplica": "Estudios patrocinados por la industria farmacéutica o de dispositivos.",
+  "items": [
+   [
+    "Sometimiento inicial",
+    7500000,
+    "Cada vez que se presente"
+   ],
+   [
+    "Enmienda",
+    7500000,
+    "Cada nueva versión, aunque venga dentro de otro documento"
+   ],
+   [
+    "Consentimiento informado",
+    4000000,
+    "Cada nueva versión; si son varios, se cobra uno"
+   ],
+   [
+    "Manual del investigador",
+    7500000,
+    "Cada nueva versión"
+   ],
+   [
+    "Hoja de vida",
+    500000,
+    "Cada una"
+   ],
+   [
+    "Renovación de póliza",
+    2500000,
+    "Cada vez que se presente"
+   ],
+   [
+    "Información para participantes",
+    500000,
+    "Paquetes de hasta 20 hojas"
+   ],
+   [
+    "Evaluación anual",
+    7500000,
+    "Cada informe"
+   ],
+   [
+    "Evaluación semestral o trimestral",
+    4000000,
+    "Si aplica, cada informe"
+   ],
+   [
+    "Aprobación por vía expedita",
+    4000000,
+    "Fuera del sometimiento inicial"
+   ],
+   [
+    "Cierre",
+    7500000,
+    "Al presentar el informe final"
+   ],
+   [
+    "Sesión extraordinaria",
+    17500000,
+    "Cada vez que se solicite"
+   ]
+  ]
+ },
+ "contactos": [
+  {
+   "quien": "Investigadores y coordinadores",
+   "texto": "Dudas sobre cómo someter, plazos, estado de un trámite o requisitos de documentos.",
+   "asunto": "Consulta de investigador"
+  },
+  {
+   "quien": "Patrocinadores y CRO",
+   "texto": "Solicitudes de evaluación, cotizaciones, cronograma o información institucional del Comité.",
+   "asunto": "Consulta de patrocinador"
+  },
+  {
+   "quien": "Entes de control, auditoría y calidad",
+   "texto": "Solicitudes de información, procedimientos internos, certificaciones o programación de visitas.",
+   "asunto": "Solicitud de ente de control o auditoría"
+  },
+  {
+   "quien": "Instituciones, academia y comunidad",
+   "texto": "Invitaciones, convenios, formación en ética de la investigación o inquietudes sobre la conducta de un estudio, que se tratan de forma confidencial.",
+   "asunto": "Consulta institucional"
+  }
+ ]
 }

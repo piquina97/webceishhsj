@@ -53,6 +53,16 @@
       }).catch(function () {});
     });
 
+    var t = s.tarifas, peso = function (n) { return '$ ' + n.toLocaleString('es-CO'); };
+    $('tar-titulo').textContent = 'Tarifas ' + t.anio;
+    $('tar-nota').textContent = t.aplica + ' ' + t.aprobacion;
+    $('tar-tabla').innerHTML = t.items.map(function (r) {
+      return '<tr><td>' + esc(r[0]) + '</td><td style="text-align:right;white-space:nowrap">' + peso(r[1]) + '</td><td class="nota">' + esc(r[2]) + '</td></tr>';
+    }).join('');
+    $('contactos').innerHTML = s.contactos.map(function (c) {
+      return '<div><h3>' + esc(c.quien) + '</h3><p class="nota">' + esc(c.texto) + '</p><a href="mailto:' + esc(s.contacto.correo) + '?subject=' + encodeURIComponent(c.asunto) + '" style="font-weight:600">Escribir</a></div>';
+    }).join('');
+
     // calendario
     var cal = s.calendario, hoy = new Date().toISOString().slice(0, 10), proxima = cal.sesiones.find(function (f) { return f >= hoy; });
     $('cal-titulo').textContent = 'Calendario de sesiones ' + cal.anio;

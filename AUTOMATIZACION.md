@@ -19,13 +19,14 @@ El sitio es estático (GitHub Pages). Todo el contenido variable vive en `data/`
    - *Normativa*: WebSearch de novedades del INVIMA (investigación clínica, BPC), MinSalud (resoluciones sobre investigación en salud, proyecto que reemplaza la Resolución 8430), ICH, OMS/CIOMS y Declaración de Helsinki. Solo fuentes oficiales; siempre con `enlace`.
    - *El Comité*: procedimientos nuevos o actualizados, comunicados generales del Comité, renovaciones de certificación.
    - *Academia y eventos*: invitaciones que llegan al correo del Comité (Gmail: remitente `ceish@hospitaldesanjose.org.co` o `ceish@hospitalinfantildesanjose.org.co`, asuntos con simposio, congreso, curso, jornada, webinar, bioética) y temas académicos de ética en investigación.
+5b. **Tarifas.** Si aparece en `/CEISH-HSJ/10 CARTAS (HISTORICO COMPLETO)/CARTAS CEISH <año>/` un archivo "RUBROS FIJOS AÑO <año>" aprobado en acta, actualizar `sitio.json → tarifas` (año, acta y valores de la columna "VALOR PESOS M/C"). La publicación de tarifas la decidió el Presidente el 1 de diciembre de 2026.
 6. **Fecha.** `sitio.json → actualizado` con la fecha de hoy.
 7. **Publicar.** `git add -A && git commit -m "Actualización semanal AAAA-MM-DD" && git push`.
 8. **Resumen.** Enviar a pablovasquezmd@gmail.com un correo corto: qué cambió, qué se dejó sin publicar y por qué, y qué falta.
 
 ## Reglas que no se rompen
 
-- Nunca publicar: títulos o códigos de protocolos, nombres de investigadores, patrocinadores o participantes, hallazgos de auditorías o visitas del INVIMA, contenido de actas, tarifas, decisiones sobre estudios concretos, quejas.
+- Nunca publicar: títulos o códigos de protocolos, nombres de investigadores, patrocinadores o participantes, hallazgos de auditorías o visitas del INVIMA, contenido de actas, decisiones sobre estudios concretos, quejas.
 - Las cifras salen solo de `tramites.csv` vía `scripts/indicadores.py`.
 - El enlace de Zoom solo se muestra si `contacto.mostrar_zoom` es `true` (lo decide el Presidente).
 - Ante duda, no publicar y anotarlo en el resumen.
