@@ -1,0 +1,83 @@
+{
+ "corte": "2026-11-19",
+ "anio_principal": 2025,
+ "anio_parcial": 2026,
+ "serie": [
+  {
+   "anio": 2022,
+   "tramites": 470,
+   "expedita_pct": 23,
+   "mediana_dias": 14,
+   "promedio_dias": 15.4,
+   "n_dias": 353,
+   "sometimientos": 81,
+   "eas_susar": 94,
+   "industria": 320,
+   "academico": 150,
+   "industria_pct": 68,
+   "academico_pct": 32,
+   "mes_corte": "12"
+  },
+  {
+   "anio": 2023,
+   "tramites": 563,
+   "expedita_pct": 22,
+   "mediana_dias": 14,
+   "promedio_dias": 14.4,
+   "n_dias": 407,
+   "sometimientos": 140,
+   "eas_susar": 100,
+   "industria": 380,
+   "academico": 183,
+   "industria_pct": 67,
+   "academico_pct": 33,
+   "mes_corte": "12"
+  },
+  {
+   "anio": 2024,
+   "tramites": 520,
+   "expedita_pct": 24,
+   "mediana_dias": 20,
+   "promedio_dias": 24.6,
+   "n_dias": 331,
+   "sometimientos": 148,
+   "eas_susar": 136,
+   "industria": 327,
+   "academico": 193,
+   "industria_pct": 63,
+   "academico_pct": 37,
+   "mes_corte": "12"
+  },
+  {
+   "anio": 2025,
+   "tramites": 531,
+   "expedita_pct": 24,
+   "mediana_dias": 21,
+   "promedio_dias": 21.8,
+   "n_dias": 396,
+   "sometimientos": 169,
+   "eas_susar": 141,
+   "industria": 343,
+   "academico": 188,
+   "industria_pct": 65,
+   "academico_pct": 35,
+   "mes_corte": "12"
+  },
+  {
+   "anio": 2026,
+   "tramites": 509,
+   "expedita_pct": 25,
+   "mediana_dias": 19,
+   "promedio_dias": 20.0,
+   "n_dias": 388,
+   "sometimientos": 115,
+   "eas_susar": 162,
+   "industria": 291,
+   "academico": 187,
+   "industria_pct": 61,
+   "academico_pct": 39,
+   "mes_corte": "11"
+  }
+ ],
+ "meta_dias": 30
+}

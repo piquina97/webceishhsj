@@ -1,0 +1,32 @@
+# Actualización semanal del sitio del CEISH HSJ-FUCS
+
+El sitio es estático (GitHub Pages). Todo el contenido variable vive en `data/`:
+
+| Archivo | Qué contiene | De dónde sale |
+|---|---|---|
+| `data/tramites.csv` | Un trámite por carta: número, fechas, vía, tipo, decisión, origen. **Sin títulos, nombres, patrocinadores ni códigos de protocolo.** | Documentos "CARTAS PARA FIRMA…" en Dropbox `/CEISH-HSJ/10 CARTAS (HISTORICO COMPLETO)/CARTAS CEISH <año>/` |
+| `data/indicadores.json` | Indicadores por año | `python3 scripts/indicadores.py` (no se edita a mano) |
+| `data/sitio.json` | Miembros, certificaciones, procedimientos, calendario, novedades | Ver reglas abajo |
+| `data/estado.json` | Qué documentos ya se procesaron y qué falta | La tarea semanal |
+
+## Pasos de cada corrida
+
+1. **Cartas nuevas.** En Dropbox, buscar en la carpeta de cartas del año los documentos "CARTAS PARA FIRMA…" modificados después de `estado.json → ultima_corrida`, más los listados en `estado.json → faltantes`. Leer cada uno con `fetch`, guardar el texto en `/tmp/cartas/*.txt` y correr `python3 scripts/parse_cartas.py /tmp/cartas/*.txt`. Luego `python3 scripts/indicadores.py`. Quitar de `faltantes` lo procesado.
+2. **Calendario.** Fechas de sesión desde los nombres de las actas (`/CEISH-HSJ/09 ACTAS DE COMITE (HISTORICO COMPLETO)/<año>/`) y desde los comunicados del Comité (por ejemplo "COMUNICADO ÚLTIMAS SESIONES…"). Si aparece el cronograma del año siguiente aprobado, cambiar `calendario.anio` y `calendario.sesiones` a ese año al comenzar enero. Los avisos (vacaciones, primera sesión) salen de los comunicados; borrar los que ya pasaron.
+3. **Procedimientos.** Listar `/CEISH-HSJ/DOCUMENTOS CEISH/<año>/`. Si un código CI-xx-nn tiene un archivo con versión mayor que la de `sitio.json` (por ejemplo "v3 2026"), actualizar versión y año. No agregar formatos (CI-FO-xx) a la tabla.
+4. **Certificaciones.** Una vez al mes, revisar en invima.gov.co el listado vigente de "Instituciones certificadas en Buenas Prácticas Clínicas". Mostrar solo centros que el Comité evalúa y que estén **vigentes**: Sociedad de Cirugía de Bogotá Hospital de San José, Cardio Colombia S.A.S. y, si renuevan, Biomab IPS S.A.S. y SO Servicios Médicos y Oftalmológicos S.A.S. Actualizar la fuente (mes y año del listado). Nunca publicar centros vencidos o cancelados.
+5. **Novedades** (máximo 2 nuevas por columna por semana; conservar las más recientes):
+   - *Normativa*: WebSearch de novedades del INVIMA (investigación clínica, BPC), MinSalud (resoluciones sobre investigación en salud, proyecto que reemplaza la Resolución 8430), ICH, OMS/CIOMS y Declaración de Helsinki. Solo fuentes oficiales; siempre con `enlace`.
+   - *El Comité*: procedimientos nuevos o actualizados, comunicados generales del Comité, renovaciones de certificación.
+   - *Academia y eventos*: invitaciones que llegan al correo del Comité (Gmail: remitente `ceish@hospitaldesanjose.org.co` o `ceish@hospitalinfantildesanjose.org.co`, asuntos con simposio, congreso, curso, jornada, webinar, bioética) y temas académicos de ética en investigación.
+6. **Fecha.** `sitio.json → actualizado` con la fecha de hoy.
+7. **Publicar.** `git add -A && git commit -m "Actualización semanal AAAA-MM-DD" && git push`.
+8. **Resumen.** Enviar a pablovasquezmd@gmail.com un correo corto: qué cambió, qué se dejó sin publicar y por qué, y qué falta.
+
+## Reglas que no se rompen
+
+- Nunca publicar: títulos o códigos de protocolos, nombres de investigadores, patrocinadores o participantes, hallazgos de auditorías o visitas del INVIMA, contenido de actas, tarifas, decisiones sobre estudios concretos, quejas.
+- Las cifras salen solo de `tramites.csv` vía `scripts/indicadores.py`.
+- El enlace de Zoom solo se muestra si `contacto.mostrar_zoom` es `true` (lo decide el Presidente).
+- Ante duda, no publicar y anotarlo en el resumen.
+- Español, sin rayas largas (—) en los textos.

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CEISH HSJ-FUCS · Comité de Ética en Investigación con Seres Humanos</title>
+<meta name="description" content="Comité de Ética en Investigación con Seres Humanos de la Sociedad de Cirugía de Bogotá, Hospital de San José, y la Universidad FUCS: sometimiento de estudios, procedimientos, indicadores y orientación a participantes.">
+<link rel="icon" href="assets/sello-dorado.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<header class="top">
+ <div class="contenedor">
+  <a class="marca" href="#">
+   <img src="assets/logo-hsj.png" alt="Sociedad de Cirugía de Bogotá, Hospital de San José">
+   <span class="sep"></span>
+   <span><b>CEISH</b><small>HSJ-FUCS</small></span>
+  </a>
+  <button id="abrir-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+  <nav class="menu" id="menu" aria-label="Principal">
+   <a href="#comite">El Comité</a>
+   <a href="#sometimiento">Sometimiento</a>
+   <a href="#procedimientos">Procedimientos</a>
+   <a href="#indicadores">Indicadores</a>
+   <a href="#novedades">Novedades</a>
+   <a href="#participantes">Participantes</a>
+   <a href="#contacto">Contacto</a>
+   <a class="btn btn-azul" data-enlace="redcap" target="_blank" rel="noopener" href="https://redcap.fucsalud.edu.co/redcap/">Acceso miembros · REDCap</a>
+   <a class="btn btn-borde" data-enlace="zoom" target="_blank" rel="noopener" hidden>Sesión · Zoom</a>
+  </nav>
+ </div>
+</header>
+
+<section class="portada">
+ <img class="marca-agua" src="assets/sello-dorado.png" alt="" aria-hidden="true">
+ <div class="contenedor">
+  <div class="texto">
+   <img class="sello" src="assets/sello-dorado.png" alt="Sello del CEISH, Sociedad de Cirugía de Bogotá, Hospital de San José">
+   <div class="antetitulo">Sociedad de Cirugía de Bogotá, Hospital de San José · Universidad FUCS</div>
+   <h1>Comité de Ética en Investigación con Seres Humanos</h1>
+   <div class="raya"></div>
+   <p>Protegemos los derechos, la seguridad y el bienestar de quienes participan en investigación, con procesos documentados y trazables para investigadores, patrocinadores, instituciones y entes de control.</p>
+   <div class="acciones">
+    <a class="btn btn-oro" href="#sometimiento">Cómo someter un estudio</a>
+    <a class="link" href="#indicadores">Ver indicadores del Comité</a>
+   </div>
+  </div>
+  <div class="franja">
+   <div><b>2006</b><span>Constituido por Acta No. 2 del 29 de septiembre</span></div>
+   <div><b>10</b><span>Miembros permanentes, quórum de la mitad más uno</span></div>
+   <div><b>INVIMA</b><span>Comité de centros de investigación certificados en Buenas Prácticas Clínicas</span></div>
+   <div><b>BPC</b><span>Resoluciones 8430 de 1993 y 2378 de 2008, Helsinki 2024 e ICH</span></div>
+  </div>
+ </div>
+</section>
+
+<section id="comite" class="seccion">
+ <div class="contenedor">
+  <div class="fila">
+   <div style="flex:1 1 320px" class="encabezado-seccion">
+    <div class="num">01 <span>· El Comité</span></div>
+    <h2>Comité de Ética en Investigación con Seres Humanos HSJ-FUCS</h2>
+   </div>
+   <div style="flex:2 1 520px;display:flex;flex-direction:column;gap:18px;color:#3A4250">
+    <p>El CEISH fue constituido mediante el Acta No. 2 del 29 de septiembre de 2006. Está conformado por diez miembros permanentes y sesiona de manera ordinaria con un quórum de la mitad más uno, según sus estatutos vigentes.</p>
+    <p>Se adhiere a la normativa legal y ética del país, incluidas las Resoluciones 8430 de 1993 y 2378 de 2008, y se rige por los principios de la Declaración de Helsinki (Finlandia, 2024) y de la Conferencia Internacional de Armonización para las Buenas Prácticas Clínicas.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:24px;font-size:14px;font-weight:600"><a href="#procedimientos">Estatutos y procedimientos</a><a href="#calendario">Calendario de sesiones</a></div>
+   </div>
+  </div>
+
+  <div style="margin-top:56px">
+   <div class="num">02 <span>· Composición</span></div>
+   <h3 style="font-size:26px;margin:10px 0 20px">Miembros permanentes</h3>
+   <div class="lineas borde-sup" id="miembros"></div>
+  </div>
+
+  <div style="margin-top:56px">
+   <h3 style="margin-bottom:10px">Certificaciones en Buenas Prácticas Clínicas</h3>
+   <p class="nota" style="max-width:820px;margin-bottom:14px">El INVIMA certifica a cada centro de investigación por cinco años; el CEISH hace parte de la certificación de los centros que lo designan como su comité de ética. <span id="cert-fuente"></span></p>
+   <div class="tabla"><table><thead><tr><th>Centro de investigación</th><th>Resolución INVIMA vigente</th><th>Vigente hasta</th></tr></thead><tbody id="certificaciones"></tbody></table></div>
+  </div>
+ </div>
+</section>
+
+<section id="sometimiento" class="seccion alterna">
+ <div class="contenedor">
+  <div class="encabezado-seccion"><div class="num">03 <span>· Para investigadores y patrocinadores</span></div><h2>Sometimiento de estudios</h2></div>
+  <div class="pasos">
+   <div><span class="n">1</span><div><h3 style="font-size:18px">Evaluación inicial</h3><p class="nota">En sesión plena, con ficha de evaluación por miembro.</p></div></div>
+   <div><span class="n">2</span><div><h3 style="font-size:18px">Vía expedita</h3><p class="nota">Estudios sin riesgo y ajustes menores.</p></div></div>
+   <div><span class="n">3</span><div><h3 style="font-size:18px">Seguimiento</h3><p class="nota">Enmiendas, renovación anual y reporte de eventos adversos serios.</p></div></div>
+   <div><span class="n">4</span><div><h3 style="font-size:18px">Cierre</h3><p class="nota">Informe final al terminar o suspender el estudio.</p></div></div>
+  </div>
+  <div class="fila columnas" style="margin-top:32px">
+   <div><h3>Documentos y formatos</h3><p class="nota">La lista de chequeo de recepción (CI-FO-27) y los formatos vigentes se solicitan al correo del Comité. Las fichas de evaluación se diligencian en REDCap.</p><a href="mailto:ceish@hospitaldesanjose.org.co?subject=Solicitud%20de%20formatos%20de%20sometimiento" style="font-weight:600">Solicitar formatos</a></div>
+   <div><h3>Compromisos del investigador</h3><p class="nota">La aprobación tiene vigencia de un año. Toda enmienda se somete antes de implementarse, la póliza se mantiene vigente sin vacíos y los SUSAR se reportan en los plazos establecidos.</p></div>
+   <div><h3>Tarifas</h3><p class="nota">Las tarifas para estudios patrocinados se envían a solicitud del centro o del patrocinador. La renovación de estudios observacionales no tiene costo.</p></div>
+  </div>
+
+  <div id="calendario" style="margin-top:48px">
+   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:12px">
+    <h3 style="font-size:24px" id="cal-titulo">Calendario de sesiones</h3>
+    <div class="nota" id="cal-nota"></div>
+   </div>
+   <div class="cal" id="cal"></div>
+   <div class="avisos" id="avisos"></div>
+  </div>
+
+  <p style="border-top:1px solid var(--linea);padding-top:20px;margin-top:32px;font-size:15px;color:#3A4250">El investigador tiene derecho a recibir respuesta en los plazos establecidos, conocer de forma motivada las decisiones, solicitar reconsideración y ser oído por el Comité, y a una evaluación imparcial y confidencial.</p>
+ </div>
+</section>
+
+<section id="procedimientos" class="seccion">
+ <div class="contenedor">
+  <div class="encabezado-seccion"><div class="num">04 <span>· Sistema documental</span></div><h2>Procedimientos vigentes</h2><p class="nota" style="max-width:760px">Sistema documental controlado, con revisión máxima cada cinco años o antes si cambia la norma o el proceso.</p></div>
+  <div class="tabla"><table><thead><tr><th>Código</th><th>Documento</th><th>Versión</th><th>Año</th></tr></thead><tbody id="procedimientos-tabla"></tbody></table></div>
+ </div>
+</section>
+
+<section id="indicadores" class="seccion alterna">
+ <div class="contenedor">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:32px">
+   <div class="encabezado-seccion" style="margin:0"><div class="num">05 <span>· Rendición de cuentas</span></div><h2>Indicadores de gestión</h2></div>
+   <div class="nota" id="ind-nota" style="max-width:420px"></div>
+  </div>
+  <div class="fila" style="gap:48px">
+   <div style="flex:1 1 320px;display:flex;flex-direction:column;gap:14px">
+    <h3 style="font-size:18px">Trámites atendidos por año</h3>
+    <div class="barras" id="barras"></div>
+    <p style="font-size:12px;color:var(--lila)" id="barras-nota"></p>
+   </div>
+   <div class="kpis" id="kpis"></div>
+  </div>
+ </div>
+</section>
+
+<section id="novedades" class="seccion">
+ <div class="contenedor">
+  <div class="encabezado-seccion"><div class="num">06 <span>· Actualización</span></div><h2>Normativa y novedades</h2></div>
+  <div class="fila" style="gap:48px">
+   <div style="flex:1 1 460px"><div class="etiqueta">Normativa</div><div class="borde-sup" id="nov-normativa"></div></div>
+   <div style="flex:1 1 380px"><div class="etiqueta">El Comité</div><div class="borde-sup" id="nov-comite"></div></div>
+   <div style="flex:1 1 100%"><div class="etiqueta">Academia y eventos</div><div class="borde-sup" id="nov-academia"></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="participantes" class="seccion alterna">
+ <div class="contenedor fila" style="gap:48px">
+  <div style="flex:1 1 420px;display:flex;flex-direction:column;gap:18px">
+   <div class="num">07 <span>· Para participantes</span></div>
+   <h2>Si participa en un estudio, esto le interesa</h2>
+   <p class="cita">Participar es su decisión, y puede cambiarla en cualquier momento.</p>
+   <div style="border-top:1px solid var(--linea2);padding-top:16px"><h3>¿Qué es un comité de ética?</h3><p class="nota">Un grupo independiente que revisa cada estudio antes de iniciar y durante su desarrollo para proteger a quienes participan.</p></div>
+   <div style="border-top:1px solid var(--linea2);padding-top:16px"><h3>Sus derechos</h3><p class="nota">Recibir información clara, decidir libremente, retirarse en cualquier momento sin afectar su atención y que sus datos sean confidenciales.</p></div>
+   <div style="border-top:1px solid var(--linea2);padding-top:16px"><h3>El consentimiento informado</h3><p class="nota">Antes de firmar, pregunte para qué es el estudio, qué le van a hacer, qué riesgos tiene y a quién llamar si tiene dudas. Guarde siempre su copia.</p></div>
+  </div>
+  <div class="caja" style="flex:1 1 420px">
+   <h3 style="font-size:24px">Escriba al Comité</h3>
+   <p class="nota">Para dudas sobre sus derechos o para verificar si un estudio está aprobado por este Comité, escríbanos indicando su nombre, un dato de contacto y, si lo conoce, el nombre del estudio.</p>
+   <p style="font-size:13px;border-left:2px solid #9AA5B5;padding-left:12px">Este canal no atiende urgencias médicas ni reportes de eventos adversos. En esos casos comuníquese de inmediato con el investigador del estudio. No incluya datos de su historia clínica.</p>
+   <a class="btn btn-azul" style="align-self:flex-start;padding:12px 24px" href="mailto:ceish@hospitaldesanjose.org.co?subject=Consulta%20de%20participante">Escribir al Comité</a>
+   <p style="font-size:12px;color:var(--gris)">Sus datos se tratan conforme a la Ley 1581 de 2012 y a la política de datos personales del Hospital de San José.</p>
+  </div>
+ </div>
+</section>
+
+<div class="logos"><div class="contenedor">
+ <a href="https://hospitaldesanjose.org.co/"><img src="assets/logo-hsj.png" alt="Hospital de San José"></a>
+ <a href="https://www.fucsalud.edu.co/"><img src="assets/logo-fucs.png" alt="Universidad FUCS"></a>
+</div></div>
+
+<footer id="contacto">
+ <div class="contenedor">
+  <div class="col"><b class="t">CEISH HSJ-FUCS</b><span id="c-dir"></span><span id="c-tel"></span><a class="oro" id="c-correo"></a></div>
+  <div class="col"><b style="color:#fff">Comité hermano</b><span>CEISH · Hospital Infantil Universitario de San José</span></div>
+  <div class="col"><a class="oro" data-enlace="redcap" target="_blank" rel="noopener" href="https://redcap.fucsalud.edu.co/redcap/">Acceso miembros (REDCap)</a><a class="oro" data-enlace="zoom" target="_blank" rel="noopener" hidden>Sala de sesiones (Zoom)</a><a href="mailto:datospersonales@hospitaldesanjose.org.co">Datos personales</a><span id="actualizado" style="opacity:.75;font-size:12px"></span></div>
+ </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
