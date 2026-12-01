@@ -21,7 +21,9 @@ def mediana(xs):
 
 def por_origen(R):
     rad_acta = [dias(f['fecha_radicacion'], f['fecha_acta']) for f in R if f['fecha_radicacion'] and f['fecha_acta']]
-    acta_carta = [dias(f['fecha_acta'], f['fecha_carta']) for f in R if f['fecha_acta']]
+    # Entre oct-2022 y dic-2023 las cartas se fechaban con el día de la sesión o el siguiente:
+    # ese tramo no mide el tiempo real de envío y se excluye.
+    acta_carta = [dias(f['fecha_acta'], f['fecha_carta']) for f in R if f['fecha_acta'] and not ('2022-10' <= f['fecha_carta'][:7] <= '2023-12')]
     rad_acta = [x for x in rad_acta if 0 <= x < 300]
     acta_carta = [x for x in acta_carta if 0 <= x < 120]
     total = [dias(f['fecha_radicacion'], f['fecha_carta']) for f in R if f['fecha_radicacion']]
@@ -33,7 +35,7 @@ def por_origen(R):
         'expedita_pct': round(100 * sum(f['via'] == 'Expedita' for f in R) / len(R)) if R else None,
         'seguimiento': sum(f['tipo'] not in ('Sometimiento / alcance inicial', 'Evento adverso / SUSAR') for f in R),
         'med_rad_acta': mediana(rad_acta), 'n_rad_acta': len(rad_acta),
-        'med_acta_carta': mediana(acta_carta), 'n_acta_carta': len(acta_carta),
+        'med_acta_carta': mediana(acta_carta) if len(acta_carta) >= 0.3 * len(R) else None, 'n_acta_carta': len(acta_carta),
         'med_total': mediana(total), 'n_total': len(total),
     }
 
