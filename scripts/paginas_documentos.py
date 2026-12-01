@@ -133,7 +133,7 @@ def main(carpeta):
         open(os.path.join(RAIZ, d['pagina']), 'w', encoding='utf8').write(pagina)
         print('ok', d['pagina'])
     json.dump(sitio, open(os.path.join(RAIZ, 'data/sitio.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=1)
-    urls = [SITIO] + [SITIO + d['pagina'] for d, _ in hechos]
+    urls = [SITIO, SITIO + 'en/'] + [SITIO + d['pagina'] for d, _ in hechos]
     open(os.path.join(RAIZ, 'sitemap.xml'), 'w').write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         ''.join('<url><loc>%s</loc></url>\n' % u for u in urls) + '</urlset>\n')
