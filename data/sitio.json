@@ -188,7 +188,7 @@
     "Hojas de vida del equipo con soportes",
     "En estudios con medicamentos: manual del investigador y póliza",
     "Material para entregar a participantes, si lo hay",
-    "Lista de chequeo de recepción CI-FO-27 diligenciada, que incluye cómo se hará el reclutamiento y la toma del consentimiento en el centro"
+    "Descripción de cómo se hará el reclutamiento y la toma del consentimiento en el centro"
    ],
    "revisa": [
     "Justificación, pregunta, objetivos e hipótesis",
@@ -209,7 +209,8 @@
     "CI-PC-19",
     "CI-PC-25",
     "CI-FO-27"
-   ]
+   ],
+   "lista": "someter/lista/"
   },
   {
    "titulo": "Consentimiento y asentimiento",
