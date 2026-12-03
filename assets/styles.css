@@ -414,4 +414,11 @@ nav.menu{margin-left:auto}
 .colorear .vineta-img svg *{fill:#fff!important;stroke:#1B2430!important;stroke-width:1.4px}
 .colorear .vineta-img svg text{fill:#1B2430!important;stroke:none!important}
 .colorear .vineta{border-color:#1B2430}
+.vineta.raster .vineta-img{position:relative}
+.vineta-img img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.sobre{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;gap:8px;padding:10px}
+.globos{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.globo{background:#fff;color:var(--azul);font-weight:600;font-size:12.5px;border-radius:14px;padding:4px 10px;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chips i{font-style:normal;background:var(--azul);color:#fff;font-weight:600;font-size:12.5px;border-radius:12px;padding:4px 10px}
 /* == fin historia v3 == */
