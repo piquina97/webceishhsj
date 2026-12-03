@@ -115,19 +115,22 @@
     "fecha": "2026",
     "fuente": "MinSalud",
     "titulo": "Proyecto de resolución que actualizaría la Resolución 8430 de 1993",
-    "texto": "El Ministerio sometió a consulta pública, en dos rondas durante 2026, una nueva norma sobre investigación en salud. El Comité sigue el proceso y ajustará sus procedimientos cuando se expida."
+    "texto": "El Ministerio sometió a consulta pública, en dos rondas durante 2026, una nueva norma sobre investigación en salud. El Comité sigue el proceso y ajustará sus procedimientos cuando se expida.",
+    "enlace": "https://www.minsalud.gov.co/normativa/proyactadm/forms/proyectos.aspx"
    },
    {
     "fecha": "2025",
     "fuente": "ICH",
     "titulo": "Guía E6(R3) de Buenas Prácticas Clínicas",
-    "texto": "El Comité adoptó la revisión R3 como guía vigente en sus procedimientos de 2026."
+    "texto": "El Comité adoptó la revisión R3 como guía vigente en sus procedimientos de 2026.",
+    "enlace": "https://database.ich.org/sites/default/files/ICH%20E6%28R3%29_Step4_FinalConsolidatedGuideline_2026_0616_.pdf"
    },
    {
     "fecha": "2024",
     "fuente": "AMM",
     "titulo": "Declaración de Helsinki, revisión de Finlandia",
-    "texto": "Marco ético citado en todas las aprobaciones del Comité."
+    "texto": "Marco ético citado en todas las aprobaciones del Comité.",
+    "enlace": "https://www.wma.net/policies-post/wma-declaration-of-helsinki/"
    }
   ],
   "comite": [
@@ -144,7 +147,8 @@
    {
     "fecha": "Sep 2026",
     "titulo": "Estatutos versión 6.2",
-    "texto": "Actualización del CI-IO-06 y de los procedimientos de recepción, revisión y respuesta de trámites."
+    "texto": "Actualización del CI-IO-06 y de los procedimientos de recepción, revisión y respuesta de trámites.",
+    "enlace": "documentos/ci-io-06.html"
    },
    {
     "fecha": "Ago 2026",
@@ -154,12 +158,14 @@
    {
     "fecha": "Jul 2026",
     "titulo": "Eventos adversos y seguimiento de estudios",
-    "texto": "Nuevas versiones del CI-PC-28 y del CI-PC-26, con control de informes anuales, pólizas y SUSAR."
+    "texto": "Nuevas versiones del CI-PC-28 y del CI-PC-26, con control de informes anuales, pólizas y SUSAR.",
+    "enlace": "documentos/ci-pc-28.html"
    },
    {
     "fecha": "Abr 2026",
     "titulo": "Sanción y suspensión de estudios",
-    "texto": "Versión 2 del CI-PC-27, con reglas claras ante incumplimientos."
+    "texto": "Versión 2 del CI-PC-27, con reglas claras ante incumplimientos.",
+    "enlace": "documentos/ci-pc-27.html"
    }
   ],
   "academia": [
