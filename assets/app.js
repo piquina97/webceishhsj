@@ -13,7 +13,7 @@
     tiemposNota: function (m) { return 'Submission to meeting: from receipt by the Committee to the meeting that decides it. Meeting to letter: from the meeting to the response letter. Institutional target: ' + m + ' days or less in total.'; },
     indT: 'Industry studies', indN: 'Sponsored clinical trials, under Resolution 2378 of 2008.',
     acaT: 'Academic studies', acaN: 'Institutional and Universidad FUCS research, under Resolution 8430 of 1993.',
-    tramites: 'Submissions', cartas: 'Letters issued in ', cartasAnio: 'Letters issued', novC: 'The Committee', novA: 'Continuing education', novN: 'Regulations', verAnio: 'Year:', sinCarta: 'Meeting to letter not measurable this year: letters were dated with the meeting date.', nuevos: 'New studies', iniciales: 'Initial submissions reviewed',
+    tramites: 'Submissions', cartas: 'Letters issued in ', cartasAnio: 'Letters issued', novC: 'The Committee', novA: 'Academia and events', novN: 'Regulations', verAnio: 'Year:', sinCarta: 'Meeting to letter not measurable this year: letters were dated with the meeting date.', nuevos: 'New studies', iniciales: 'Initial submissions reviewed',
     eas: 'Adverse events and SUSARs', easD: 'Safety reports reviewed', seg: 'Oversight', segI: 'Amendments, deviations, reports, staff and insurance',
     protNuevos: 'New protocols', expedita: 'Expedited review', expeditaD: 'No-risk studies reviewed by a delegate', segA: 'Amendments, renewals and other items',
     locale: 'en-US'
@@ -30,7 +30,7 @@
     tiemposNota: function (m) { return 'Radicación a sesión: desde que el trámite llega al Comité hasta la sesión que lo decide. Sesión a carta: desde la sesión hasta la carta de respuesta. Meta institucional: ' + m + ' días o menos en total.'; },
     indT: 'Estudios de industria', indN: 'Ensayos clínicos patrocinados, bajo la Resolución 2378 de 2008.',
     acaT: 'Estudios académicos', acaN: 'Investigación institucional y de la Universidad FUCS, bajo la Resolución 8430 de 1993.',
-    tramites: 'Trámites', cartas: 'Cartas emitidas en ', cartasAnio: 'Cartas emitidas', novC: 'El Comité', novA: 'Educación continua', novN: 'Normativa', verAnio: 'Año:', sinCarta: 'Sesión a carta no medible este año: las cartas se fechaban con la fecha de la sesión.', nuevos: 'Estudios nuevos', iniciales: 'Sometimientos iniciales evaluados',
+    tramites: 'Trámites', cartas: 'Cartas emitidas en ', cartasAnio: 'Cartas emitidas', novC: 'El Comité', novA: 'Academia y eventos', novN: 'Normativa', verAnio: 'Año:', sinCarta: 'Sesión a carta no medible este año: las cartas se fechaban con la fecha de la sesión.', nuevos: 'Estudios nuevos', iniciales: 'Sometimientos iniciales evaluados',
     eas: 'Eventos adversos y SUSAR', easD: 'Reportes de seguridad revisados', seg: 'Seguimiento', segI: 'Enmiendas, desviaciones, informes, equipo y pólizas',
     protNuevos: 'Protocolos nuevos', expedita: 'Por vía expedita', expeditaD: 'Estudios sin riesgo revisados por delegado', segA: 'Enmiendas, renovaciones y otros trámites',
     locale: 'es-CO'
