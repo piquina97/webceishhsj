@@ -309,7 +309,7 @@ if(API){sample={json:async(input,o={})=>{let r;try{r=await fetch(API,{method:'PO
  if(!r.ok)throw {code:r.status===429?'rate_limited':r.status===413?'prompt_too_large':r.status===503?'cupo':'http'};
  const d=await r.json();try{return parseJ(d.text)}catch(_){throw {code:'invalid_json'}}}};}
 else{window.claude?.use?.('sample').then(s=>{sample=s}).catch(()=>{});}
-if(!API&&!window.claude){$('go').disabled=true;$('go').dataset.off='1';$('status').textContent='La revisión automática estará disponible próximamente.';}
+if(!API&&!window.claude){$('go').disabled=true;$('go').dataset.off='1';const g=document.querySelector('#rv .rv-grid');if(g)g.hidden=true;const pl=$('rv-piloto');if(pl)pl.hidden=false;}
 let ctl=null;
 const setProg=(k,n,msg)=>{$('status').innerHTML='<span>'+esc(msg)+'</span><div class="prog"><i style="width:'+Math.round(100*k/n)+'%"></i></div>';};
 $('go').addEventListener('click',async()=>{
