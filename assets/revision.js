@@ -186,7 +186,7 @@ function renderReport(r,example){
   $('clear').onclick=()=>{docs.length=0;renderFiles();$('out').innerHTML='';$('status').textContent='Todo borrado.';};
  }
 }
-const EXAMPLE={listo:'con_ajustes',riesgo:'Riesgo mínimo',tipo:'Analítico',resumen:'Cohorte prospectiva en UCI pediátrica. El protocolo es sólido en lo metodológico; el consentimiento omite varios elementos de la lista CI-FO-33 y la clasificación del riesgo no se justifica.',items:[
+const EXAMPLE={listo:'con_ajustes',riesgo:'Riesgo mínimo',tipo:'Analítico',resumen:'Cohorte prospectiva en UCI pediátrica. El protocolo es sólido en lo metodológico; el consentimiento omite varios elementos de la ficha de consentimiento y la clasificación del riesgo no se justifica.',items:[
  {doc:'Paquete de sometimiento',requisito:'Carta al Presidente que relacione los documentos',estado:'no_cumple',evidencia:'No se aportó carta.',sugerencia:'Agregue la carta con cada documento, su versión y fecha.'},
  {doc:'Paquete de sometimiento',requisito:'Asentimiento para cada grupo de edad',estado:'no_cumple',evidencia:'Incluye niños de 7 a 17 años y no hay asentimiento.',sugerencia:'Prepare asentimientos para 7 a 11 y 12 a 17 años.'},
  {doc:'Paquete de sometimiento',requisito:'Póliza de responsabilidad',estado:'no_aplica'},
