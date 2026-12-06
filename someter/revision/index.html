@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es" data-base="../../" data-pbase="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisión previa de documentos · CEISH HSJ-FUCS</title>
+<meta name="description" content="Reciba recomendaciones para mejorar su protocolo y consentimientos antes de someterlos, con los criterios del Comité. Sin registro y sin guardar nada.">
+<link rel="icon" href="../../assets/sello-dorado.png">
+<link rel="alternate" hreflang="es" href="https://piquina97.github.io/webceishhsj/someter/revision/">
+
+<link rel="canonical" href="https://piquina97.github.io/webceishhsj/someter/revision/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/styles.css?v=202612030830">
+<link rel="stylesheet" href="../../assets/revision.css?v=202612052100">
+</head>
+<body>
+
+<header class="top">
+ <div class="contenedor">
+  <a class="marca" href="../../">
+   <img src="../../assets/logo-hsj.png" alt="Sociedad de Cirugía de Bogotá, Hospital de San José">
+   <span class="sep"></span>
+   <span><b>CEISH</b><small>HSJ-FUCS</small></span>
+  </a>
+  <button id="abrir-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+  <nav class="menu" id="menu" aria-label="Principal">
+   <a href="../../comite/">El Comité</a>
+   <a href="../../someter/" aria-current="page">Someter un estudio</a>
+   <a href="../../tramites/">Qué hacer en cada caso</a>
+   <a href="../../documentos/">Documentos</a>
+   <a href="../../calendario/">Calendario</a>
+   <a href="../../tarifas/">Tarifas</a>
+   <a href="../../gestion/">Indicadores</a>
+   <a href="../../novedades/">Noticias</a>
+   <a href="../../participantes/">Participantes</a>
+   <a href="../../contacto/">Contacto</a>
+   <a class="idioma" href="../../en/someter/" lang="en" hreflang="en">English</a>
+   <a class="btn btn-borde" data-enlace="zoom" target="_blank" rel="noopener" href="https://renata.zoom.us/j/85437451015">Sesión · Zoom</a>
+   <a class="btn btn-azul" data-enlace="redcap" target="_blank" rel="noopener" href="https://redcap.fucsalud.edu.co/redcap/">Acceso miembros · REDCap</a>
+  </nav>
+  <a class="sello-top" href="../../comite/"><img src="../../assets/sello-ceish-color.png?v=2" alt="Sello del CEISH HSJ-FUCS" width="52" height="52"></a>
+ </div>
+</header>
+
+<main>
+<div class="banda"><div class="contenedor"><p class="migas"><a href="../">Someter un estudio</a> / Revisión previa de documentos</p><div class="antetitulo">Para investigadores y patrocinadores</div><h1>Revisión previa de documentos</h1></div></div>
+<section class="seccion alterna" id="rv" data-api=""><div class="contenedor">
+ <p style="max-width:860px;font-size:17px">Suba los documentos que piensa someter y reciba recomendaciones para mejorarlos antes de enviarlos. La revisión usa los mismos criterios de las fichas de evaluación del Comité y la hace un modelo de inteligencia artificial (Claude, de Anthropic).</p>
+ <p class="nota" style="max-width:860px;margin-top:8px"><b>No es la opinión del Comité.</b> Es una guía para que sepa qué ajustes le podrían pedir y pueda hacerlos desde ya. La evaluación oficial se hace en sesión.</p>
+ <div class="priv"><span>Sin registro</span><span>Nombres, correos, cédulas, teléfonos y direcciones se borran en su computador antes de enviar</span><span>Nada se guarda: al cerrar la página desaparece todo</span></div>
+ <div class="rv-grid" style="margin-top:28px">
+  <div class="panel">
+   <h2 class="rv-t">Documentos</h2>
+   <div class="drop" id="drop" tabindex="0" role="button"><b>Arrastre aquí la carpeta del sometimiento, un .zip o los archivos</b><small>Protocolo y anexos, consentimientos, asentimientos, material para participantes, póliza, carta. PDF, Word, Excel o texto. No suba hojas de vida.</small></div>
+   <input type="file" id="fi" multiple accept=".pdf,.docx,.xlsx,.xls,.csv,.txt,.md,.zip" hidden>
+   <input type="file" id="fd" webkitdirectory multiple hidden>
+   <div class="row"><button type="button" class="sub" id="pickdir">Subir una carpeta completa</button><button type="button" class="sub" id="pickzip">Subir un .zip</button></div>
+   <ul class="files" id="files"></ul>
+   <p class="auto" id="auto">Al cargar los archivos se borran solos nombres, correos, teléfonos, cédulas, direcciones y ORCID. No tiene que hacer nada.</p>
+   <div class="tags" id="tags"></div>
+   <details id="prevbox"><summary>Ver el texto que se enviará</summary><pre id="prev"></pre></details>
+   <label class="chk"><input type="checkbox" id="ibchk"> <span>Revisar también el manual del investigador. Normalmente no hace falta: lo escribe el patrocinador y es el documento más largo.</span></label>
+   <button class="go" id="go" disabled>Revisar documentos</button>
+   <div class="status" id="status" aria-live="polite"></div>
+  </div>
+  <div id="out" aria-live="polite"><p class="vacio">Aquí aparecerá el informe: solo los puntos que conviene ajustar, separados por documento y por tema.</p></div>
+ </div>
+ <p class="nota" style="margin-top:28px;max-width:860px">Los criterios salen de las fichas de evaluación del Comité (protocolo por módulos según el tipo de estudio, consentimiento, autorización de datos, material para participantes, manual del investigador y póliza) y de la lista de recepción CI-FO-27. Para revisar a mano qué documentos enviar, use la <a href="../lista/">lista de chequeo en línea</a>.</p>
+ <p style="font-weight:600;margin-top:20px"><a href="../">Volver a Someter un estudio</a></p>
+</div></section>
+</main>
+
+<div class="logos"><div class="contenedor">
+ <a href="https://hospitaldesanjose.org.co/"><img src="../../assets/logo-hsj.png" alt="Hospital de San José"></a>
+ <a href="https://www.fucsalud.edu.co/"><img src="../../assets/logo-fucs.png" alt="Universidad FUCS"></a>
+</div></div>
+
+<footer id="contacto">
+ <div class="contenedor">
+  <div class="col"><b class="t">CEISH HSJ-FUCS</b><span id="c-dir"></span><span id="c-tel"></span><a class="oro" id="c-correo"></a></div>
+  <div class="col"><b style="color:#fff">Comité hermano</b><a class="oro" href="https://piquina97.github.io/webceishhiusj/">CEISH-HIUSJ · Hospital Infantil Universitario de San José</a></div>
+  <div class="col"><a class="oro" data-enlace="redcap" target="_blank" rel="noopener" href="https://redcap.fucsalud.edu.co/redcap/">Acceso miembros (REDCap)</a><a class="oro" data-enlace="zoom" target="_blank" rel="noopener" href="https://renata.zoom.us/j/85437451015">Sala de sesiones (Zoom)</a><a href="mailto:datospersonales@hospitaldesanjose.org.co">Datos personales</a><span id="actualizado" style="opacity:.75;font-size:12px"></span></div>
+ <nav class="mapa" aria-label="En este sitio"><a href="../../comite/">El Comité</a><a href="../../someter/">Someter un estudio</a><a href="../../tramites/">Qué hacer en cada caso</a><a href="../../documentos/">Documentos</a><a href="../../calendario/">Calendario</a><a href="../../tarifas/">Tarifas</a><a href="../../gestion/">Indicadores</a><a href="../../novedades/">Noticias</a><a href="../../participantes/">Participantes</a><a href="../../contacto/">Contacto</a></nav>
+ </div>
+</footer>
+
+<script src="../../assets/app.js?v=202612030800"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="../../assets/revision.js?v=202612052100"></script>
+</body>
+</html>
