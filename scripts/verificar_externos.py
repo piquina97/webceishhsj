@@ -10,7 +10,8 @@ puede ser un sitio que bloquea robots), excepcion (no se revisa).
 import json, sys, time, urllib.request, urllib.error, ssl, socket, datetime
 
 EXCEPCIONES = ('fonts.googleapis.com', 'fonts.gstatic.com', 'piquina97.github.io',
-               'redcap.fucsalud.edu.co', 'renata.zoom.us', 'claude.ai/')
+               'redcap.fucsalud.edu.co', 'renata.zoom.us', 'claude.ai/',
+               'javeriana.edu.co/isp/')
 UA = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
       '(KHTML, like Gecko) Chrome/124.0 Safari/537.36')
 
