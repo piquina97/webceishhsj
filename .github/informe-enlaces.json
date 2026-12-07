@@ -1,8 +1,9 @@
 {
- "fecha": "2026-12-07 12:47 UTC",
+ "fecha": "2026-12-07 12:52 UTC",
  "resumen": {
   "ok": 19,
-  "excepcion": 48
+  "excepcion": 48,
+  "dudoso": 1
  },
  "enlaces": {
   "https://aulavirtual.invima.gov.co/": {
@@ -223,6 +224,10 @@
    "estado": "ok",
    "codigo": 200,
    "final": "https://ich.org/ich-e6r3-good-clinical-practice-annex-2-adopted-and-published/"
+  },
+  "https://www.javeriana.edu.co/isp/w/blog-isp/proyecto-resolucion-investigacion-seres-humanos": {
+   "estado": "dudoso",
+   "codigo": 403
   },
   "https://www.minsalud.gov.co/Normativa/anexosproyectos/Memoria%20Justificativa%20Resol%20Investigacion%20en%20Salud%20060226%201_20260727185816.pdf": {
    "estado": "ok",
