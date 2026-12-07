@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-01",
+ "actualizado": "2026-12-07",
  "contacto": {
   "direccion": "Calle 10 No. 18-75 · Bogotá, Colombia",
   "telefono": "Teléfono 353 8100, extensión 1332",
@@ -117,6 +117,13 @@
     "titulo": "Proyecto de resolución que actualizaría la Resolución 8430 de 1993",
     "texto": "El Ministerio sometió a consulta pública, en dos rondas durante 2026, una nueva norma sobre investigación en salud. El Comité sigue el proceso y ajustará sus procedimientos cuando se expida.",
     "enlace": "https://www.minsalud.gov.co/Normativa/anexosproyectos/Memoria%20Justificativa%20Resol%20Investigacion%20en%20Salud%20060226%201_20260727185816.pdf"
+   },
+   {
+    "fecha": "Jun 2026",
+    "fuente": "ICH",
+    "titulo": "Anexo 2 de la guía E6(R3) de Buenas Prácticas Clínicas",
+    "texto": "El ICH adoptó el 3 de junio de 2026 el Anexo 2, con consideraciones adicionales para ensayos clínicos descentralizados, pragmáticos o que usan datos del mundo real. Queda integrado en la versión consolidada de la guía E6(R3).",
+    "enlace": "https://www.ich.org/news/ich-e6r3-good-clinical-practice-annex-2-adopted-and-published"
    },
    {
     "fecha": "2025",

@@ -2692,3 +2692,19 @@ carta,fecha_carta,via,tipo,decision,fecha_acta,fecha_radicacion,origen,estudio,c
 561-2026,2026-11-26,Plenaria,Sometimiento / alcance inicial,No aprueba,2026-11-25,2026-11-10,Industria,1dd3f4062e,,1dd3f4062e
 562-2026,2026-11-26,Plenaria,Enmienda,,2026-11-25,2026-11-12,Académico,5c446acbaa,,5c446acbaa
 563-2026,2026-11-26,Plenaria,Certificación / no requiere aval,,,2026-11-25,Académico,7bba8de86e,0d0c59cbc9,7bba8de86e
+564-2026,2026-12-02,Plenaria,Cierre,Se entera,2026-11-25,2026-11-09,Industria,dc774f9602,e524fa3499,dc774f9602
+565-2026,2026-12-02,Plenaria,Evento adverso / SUSAR,Se entera,2026-11-25,2026-11-20,Industria,dc774f9602,e524fa3499,dc774f9602
+566-2026,2026-12-02,Plenaria,Desviación,Se entera,2026-11-25,2026-11-10,Industria,0ccbc1b374,b2ac39b1bf,6f0ce379cb
+567-2026,2026-12-02,Plenaria,Otros,Se entera,2026-11-25,2026-11-11,Industria,0ccbc1b374,b2ac39b1bf,6f0ce379cb
+568-2026,2026-12-02,Plenaria,Evento adverso / SUSAR,Se entera,2026-11-25,2026-11-13,Industria,1b5cf60a79,bd507e12f1,1b5cf60a79
+569-2026,2026-12-02,Plenaria,Evento adverso / SUSAR,Se entera,2026-11-25,2026-11-13,Industria,1b5cf60a79,bd507e12f1,1b5cf60a79
+570-2026,2026-12-02,Plenaria,Enmienda,,2026-11-25,,Académico,2f6ff289b7,076cb88034,2f6ff289b7
+571-2026,2026-12-02,Expedita,Sometimiento / alcance inicial,Aprueba,2026-11-25,,Académico,1525948169,87c5b2a5af,1525948169
+572-2026,2026-12-02,Plenaria,Otros,,2026-11-25,,Académico,9c67abc9e1,2c2c51c5a7,9c67abc9e1
+573-2026,2026-12-02,Expedita,Sometimiento / alcance inicial,Aprueba,2026-11-25,,Académico,3588c6b790,9a5ca6dcad,3588c6b790
+574-2026,2026-12-02,Plenaria,Otros,,2026-11-25,,,d4d049baf0,,d4d049baf0
+575-2026,2026-12-02,Plenaria,Sometimiento / alcance inicial,,2026-11-25,,Académico,0766e364fe,78c18c4afd,0766e364fe
+576-2026,2026-12-02,Expedita,Sometimiento / alcance inicial,Aprueba,2026-11-25,,Académico,1ec09fc521,83dc8a65c6,1ec09fc521
+577-2026,2026-12-02,Plenaria,Sometimiento / alcance inicial,,2026-11-25,,Académico,276b42cd4c,0a27443dc8,276b42cd4c
+578-2026,2026-12-02,Plenaria,Sometimiento / alcance inicial,,2026-11-25,,Académico,22510450ce,4075e955aa,22510450ce
+579-2026,2026-12-02,Plenaria,Otros,,2026-11-25,2026-11-23,,a62dad73b4,,a62dad73b4

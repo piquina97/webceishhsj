@@ -51,7 +51,6 @@
   "Invitación recibida por el Comité y compartida con sus miembros como parte de la formación continua (CI-PC-44).": "Invitation received by the Committee and shared with its members as continuing education (CI-PC-44).",
   "Especialización en Bioética": "Specialization in Bioethics",
   "La Facultad de Ciencias Sociales y de Educación presentó el programa al Comité en la sesión del 7 de octubre.": "The School of Social Sciences and Education presented the program to the Committee at the October 7 meeting.",
-
   "Someter un estudio nuevo": "Submitting a new study",
   "Se decide en la sesión siguiente a la radicación completa. Los estudios sin riesgo pueden ir por vía expedita.": "Decided at the meeting following a complete submission. No-risk studies may go through expedited review.",
   "Descripción de cómo se hará el reclutamiento y la toma del consentimiento en el centro": "Description of how recruitment and consent will be carried out at the site",
@@ -168,7 +167,6 @@
   "Respuesta escrita con los soportes solicitados": "Written answer with the requested supporting documents",
   "Causales: implementar cambios sin aprobación, incluir participantes antes de la aprobación, no reportar eventos o desviaciones, no presentar informes, incumplir las Buenas Prácticas Clínicas": "Grounds: implementing changes without approval, enrolling participants before approval, failing to report events or deviations, failing to submit reports, breaching Good Clinical Practice",
   "Medidas graduales: comunicación verbal, comunicación escrita, suspensión temporal o definitiva. El investigador es citado para ejercer su derecho de defensa antes de cualquier decisión.": "Graduated measures: verbal notice, written notice, temporary or permanent suspension. The investigator is invited to present a defense before any decision.",
-
   "Los procedimientos internos de funcionamiento del Comité (archivo, formación, conflictos de interés y designación de miembros) se ponen a disposición de los entes de control a solicitud.": "The Committee's internal operating procedures (records, training, conflicts of interest and member appointment) are available to oversight bodies on request. Official texts are in Spanish.",
   "Estatutos del Comité": "Committee statutes",
   "Recepción de documentos y agendamiento de sesión": "Document receipt and meeting scheduling",
@@ -182,7 +180,6 @@
   "Revisión de pólizas": "Insurance policy review",
   "Política para investigación futura con muestras y datos": "Policy on future research with samples and data",
   "Lista de chequeo de recepción (formato)": "Submission checklist (form)",
-
   "Valores aprobados por el Comité en el Acta 1 del 21 de enero de 2026.": "Fees approved by the Committee in Minutes 1 of January 21, 2026. Amounts in Colombian pesos (COP).",
   "Estudios patrocinados por la industria farmacéutica o de dispositivos.": "Studies sponsored by the pharmaceutical or medical device industry.",
   "Sometimiento inicial": "Initial submission",
@@ -207,7 +204,6 @@
   "Al presentar el informe final": "On submission of the final report",
   "Sesión extraordinaria": "Extraordinary meeting",
   "Cada vez que se solicite": "Per request",
-
   "Investigadores y coordinadores": "Investigators and coordinators",
   "Dudas sobre cómo someter, plazos, estado de un trámite o requisitos de documentos.": "Questions about how to submit, timelines, status of a submission or document requirements.",
   "Patrocinadores y CRO": "Sponsors and CROs",
@@ -215,6 +211,9 @@
   "Entes de control, auditoría y calidad": "Regulators, auditors and quality",
   "Solicitudes de información, procedimientos internos, certificaciones o programación de visitas.": "Information requests, internal procedures, certifications or visit scheduling.",
   "Instituciones, academia y comunidad": "Institutions, academia and community",
-  "Invitaciones, convenios, formación en ética de la investigación o inquietudes sobre la conducta de un estudio, que se tratan de forma confidencial.": "Invitations, agreements, research ethics training, or concerns about how a study is conducted, which are handled confidentially."
+  "Invitaciones, convenios, formación en ética de la investigación o inquietudes sobre la conducta de un estudio, que se tratan de forma confidencial.": "Invitations, agreements, research ethics training, or concerns about how a study is conducted, which are handled confidentially.",
+  "Jun 2026": "Jun 2026",
+  "Anexo 2 de la guía E6(R3) de Buenas Prácticas Clínicas": "Annex 2 to the ICH E6(R3) Good Clinical Practice guideline",
+  "El ICH adoptó el 3 de junio de 2026 el Anexo 2, con consideraciones adicionales para ensayos clínicos descentralizados, pragmáticos o que usan datos del mundo real. Queda integrado en la versión consolidada de la guía E6(R3).": "On 3 June 2026 ICH adopted Annex 2, with additional considerations for decentralised and pragmatic clinical trials and trials using real-world data. It is now part of the consolidated E6(R3) guideline."
  }
 }
