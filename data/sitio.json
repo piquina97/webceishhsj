@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-07",
+ "actualizado": "2026-12-14",
  "contacto": {
   "direccion": "Calle 10 No. 18-75 · Bogotá, Colombia",
   "telefono": "Teléfono 353 8100, extensión 1332",
@@ -105,12 +105,19 @@
    },
    {
     "titulo": "Cronograma 2027",
-    "texto": "Se aprueba en la sesión del 9 de diciembre."
+    "texto": "Se publica cuando el Comité lo apruebe."
    }
   ]
  },
  "novedades": {
   "normativa": [
+   {
+    "fecha": "Nov 2026",
+    "fuente": "ICH",
+    "titulo": "Asamblea del ICH en Praga",
+    "texto": "La Asamblea del 17 y 18 de noviembre registró avances en dos guías clínicas en elaboración: E20, sobre diseños adaptativos de ensayos clínicos, y E24, sobre estudios de historia natural y datos de registros en enfermedades raras. La guía de Buenas Prácticas Clínicas E6(R3) no tuvo cambios.",
+    "enlace": "https://ich.org/key-outcomes-of-ich-53-assembly-in-prague/"
+   },
    {
     "fecha": "2026",
     "fuente": "MinSalud",
