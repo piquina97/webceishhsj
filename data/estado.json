@@ -1,5 +1,29 @@
 {
- "ultima_corrida": "2026-12-14",
- "nota": "tramites.csv tiene cartas hasta el 579-2026 (sesión 21 del 25 de noviembre). Al 14 de diciembre no estaba en Dropbox el paquete de cartas de la sesión 22 del 9 de diciembre.",
- "faltantes": []
+ "ultima_corrida": "2026-12-16",
+ "nota": "tramites.csv tiene cartas hasta el 614-2026 (sesión 22 del 9 de diciembre, leída el 2026-12-16 desde el correo del Comité). Cronograma 2027 aprobado (carta 615-2026): cargar en calendario al comenzar enero. Miembros 2027: circular 616-2026.",
+ "faltantes": [],
+ "cronograma_2027": [
+  "2027-01-20",
+  "2027-02-10",
+  "2027-02-24",
+  "2027-03-10",
+  "2027-03-31",
+  "2027-04-14",
+  "2027-04-28",
+  "2027-05-12",
+  "2027-05-26",
+  "2027-06-09",
+  "2027-06-23",
+  "2027-07-14",
+  "2027-07-28",
+  "2027-08-11",
+  "2027-08-25",
+  "2027-09-08",
+  "2027-09-22",
+  "2027-10-13",
+  "2027-10-27",
+  "2027-11-10",
+  "2027-11-24",
+  "2027-12-15"
+ ]
 }

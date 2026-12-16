@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-14",
+ "actualizado": "2026-12-16",
  "contacto": {
   "direccion": "Calle 10 No. 18-75 · Bogotá, Colombia",
   "telefono": "Teléfono 353 8100, extensión 1332",
@@ -21,7 +21,7 @@
   },
   {
    "nombre": "María Carolina Ayala Ramírez",
-   "perfil": "Licenciada en Lenguas Modernas, magíster en Ciudadanía y Derechos Humanos, especialista en Bioética"
+   "perfil": "Licenciada en Lenguas Modernas, magíster en Ciudadanía y Derechos Humanos, especialista en Bioética, doctoranda en Bioética"
   },
   {
    "nombre": "Michael Alexander Vallejo Urrego",
@@ -37,15 +37,15 @@
   },
   {
    "nombre": "Moisés Humberto Silvera",
-   "perfil": "Enfermero, especialista en Bioética"
+   "perfil": "Enfermero, especialista en Bioética, magíster en Enfermería, magistrado del Tribunal de Ética de Enfermería"
   },
   {
    "nombre": "Diego Alberto Caicedo Callejas",
-   "perfil": "Químico farmacéutico"
+   "perfil": "Químico farmacéutico, magíster en Gestión de la Seguridad Clínica del Paciente y Calidad de la Atención Sanitaria"
   },
   {
    "nombre": "Jean Pierre Camargo Silva",
-   "perfil": "Abogado"
+   "perfil": "Abogado, especialista en Derecho Civil"
   },
   {
    "nombre": "Luis Alberto Castro Pineda",
@@ -105,7 +105,7 @@
    },
    {
     "titulo": "Cronograma 2027",
-    "texto": "Se publica cuando el Comité lo apruebe."
+    "texto": "Aprobado en la sesión del 9 de diciembre de 2026: 22 sesiones ordinarias, los miércoles, desde el 20 de enero hasta el 15 de diciembre. Las fechas se cargan en este calendario en enero."
    }
   ]
  },
