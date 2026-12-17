@@ -1,6 +1,4 @@
 {"articulos": [
- {"slug": "norma-que-viene", "fecha": "2026-12-03", "publicado": true,
-  "titulo": "Lo que cambiaría con la nueva norma de investigación en salud",
-  "resumen": "El proyecto de MinSalud que reemplazaría los títulos I y II de la Resolución 8430: cinco cambios y seis prácticas para el próximo protocolo.",
-  "fuente": "educacion/_fuentes/norma-que-viene.html"}
+ {"slug": "comite-e-invima-en-paralelo", "fecha": "2026-12-16", "publicado": true, "titulo": "Comité e Invima en paralelo: el piloto para iniciar estudios en 70 días", "resumen": "Qué se anunció en noviembre, qué no cambia en la revisión ética y seis pasos para someter en paralelo sin cruzar versiones.", "fuente": "educacion/_fuentes/comite-e-invima-en-paralelo.html"},
+ {"slug": "norma-que-viene", "fecha": "2026-12-03", "publicado": true, "titulo": "Lo que cambiaría con la nueva norma de investigación en salud", "resumen": "El proyecto de MinSalud que reemplazaría los títulos I y II de la Resolución 8430: cinco cambios y seis prácticas para el próximo protocolo.", "fuente": "educacion/_fuentes/norma-que-viene.html"}
 ]}
